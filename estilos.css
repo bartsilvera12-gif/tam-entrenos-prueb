@@ -15,7 +15,7 @@
   --sombra-suave: 0 14px 34px -22px rgba(130, 12, 22, .35);
   --curva: cubic-bezier(.2, .8, .2, 1);
   --titulos: "Fraunces", Georgia, serif;
-  --cuerpo: "Inter", system-ui, sans-serif;
+  --cuerpo: "Figtree", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -1554,4 +1554,321 @@ section[id] { scroll-margin-top: 90px; }
   }
   .js .revelar { opacity: 1; translate: 0 0; scale: 1; }
   .corazon, .anillos { display: none; }
+}
+
+/* ===== Superficies, fotos y detalles ===== */
+:root { --crema: #fffaf8; }
+
+body { background: var(--crema); }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: .07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+h1, h2 { text-wrap: balance; letter-spacing: -.02em; }
+h1 { font-size: clamp(2.5rem, 5vw, 3.9rem); line-height: 1.05; }
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 2px solid var(--rojo);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 300;
+  background: var(--rojo);
+  color: var(--blanco);
+  padding: .7rem 1.1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top .25s var(--curva);
+}
+.saltar:focus { top: 1rem; }
+
+.encabezado { background: rgba(255, 250, 248, .82); }
+.encabezado.con-sombra { background: rgba(255, 250, 248, .96); }
+.pie { background: var(--crema); }
+
+.seccion { padding: 6.5rem 0 7rem; }
+
+/* Tratamiento común de las fotos */
+.portada-foto img,
+.gusto img,
+.pasos-foto img,
+.horarios-foto img,
+.acceso-foto img,
+.legal-portada {
+  filter: saturate(.92) contrast(1.03);
+}
+
+/* Foto de la portada, detrás del chat */
+.chat-envoltura { isolation: isolate; }
+.portada-foto {
+  position: absolute;
+  z-index: -1;
+  top: -92px;
+  right: -34px;
+  width: 50%;
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 32px;
+  overflow: hidden;
+  rotate: 6deg;
+  box-shadow: var(--sombra);
+}
+.portada-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Lo que le gusta a Amara */
+.gustos {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 1.5rem;
+  align-items: end;
+  margin-top: 5rem;
+}
+.gusto {
+  position: relative;
+  margin: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--sombra-suave);
+}
+.gusto:nth-of-type(2) { aspect-ratio: 1; }
+.gusto:nth-of-type(3) { aspect-ratio: 4 / 5; }
+.gusto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: scale .8s var(--curva);
+}
+.gusto:hover img { scale: 1.06; }
+.gusto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(46, 8, 12, .78));
+  pointer-events: none;
+}
+.gusto figcaption {
+  position: absolute;
+  left: 1.3rem;
+  right: 1.3rem;
+  bottom: 1.1rem;
+  z-index: 1;
+  color: var(--blanco);
+  font-family: var(--titulos);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+.gusto figcaption span {
+  display: block;
+  font-family: var(--cuerpo);
+  font-style: normal;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  opacity: .8;
+  margin-bottom: .25rem;
+}
+
+.gustos-titulo { grid-column: 1 / -1; margin: 0; align-self: start; }
+
+/* Cómo funciona: foto + pasos en lista */
+.pasos-grilla {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+.pasos-foto {
+  position: relative;
+  margin: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--sombra);
+}
+.pasos-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pasos-foto figcaption {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, .7);
+  border-radius: 16px;
+  padding: .9rem 1.1rem;
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.titulo-izq {
+  text-align: left;
+  max-width: none;
+  margin: 0 0 1.6rem;
+}
+.pasos-grilla .pasos {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.pasos-grilla .pasos li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1.4rem;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rosado-2);
+  border-radius: 0;
+  padding: 1.6rem 0;
+}
+.pasos-grilla .pasos li:hover {
+  transform: translateX(8px);
+  box-shadow: none;
+}
+.pasos-grilla .paso-cabeza {
+  grid-row: 1 / 3;
+  align-items: flex-start;
+  margin: 0;
+}
+.pasos-grilla .paso-icono { display: none; }
+.pasos-grilla .pasos h3 { margin-bottom: .35rem; }
+
+/* Horarios: foto sobre la lista */
+.horarios li.horarios-foto,
+.horarios li.horarios-foto:hover {
+  position: relative;
+  display: block;
+  padding: 0;
+  height: 160px;
+  background: none;
+}
+.horarios-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.horarios-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(216, 31, 42, .3), rgba(163, 18, 28, .12));
+  mix-blend-mode: multiply;
+}
+
+/* Cierre con foto de fondo */
+.cierre { padding: 8rem 0; }
+.cierre-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: overlay;
+  opacity: .75;
+  pointer-events: none;
+}
+
+/* Acceso: tarjeta partida con foto */
+.acceso-caja {
+  display: grid;
+  grid-template-columns: .85fr 1fr;
+  max-width: 940px;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  border-top: 0;
+}
+.acceso-foto {
+  position: relative;
+  margin: 0;
+  min-height: 240px;
+}
+.acceso-foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.acceso-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(46, 8, 12, .15) 10%, rgba(46, 8, 12, .9)),
+    linear-gradient(160deg, rgba(216, 31, 42, .35), transparent 60%);
+}
+.acceso-foto figcaption {
+  position: absolute;
+  left: 1.6rem;
+  right: 1.6rem;
+  bottom: 1.5rem;
+  z-index: 1;
+  color: var(--blanco);
+  font-family: var(--titulos);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+.acceso-contenido { padding: 2.8rem 2.5rem; }
+.acceso-contenido > p { color: var(--texto-suave); }
+.acceso-contenido .acceso-icono { width: 60px; height: 60px; display: block; }
+
+/* Legal: imagen de cabecera */
+.legal-portada {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 26vw, 240px);
+  object-fit: cover;
+  border-radius: 24px;
+  margin-bottom: 2.2rem;
+  box-shadow: var(--sombra-suave);
+}
+
+@media (max-width: 900px) {
+  .portada-foto { top: -36px; right: -18px; width: 46%; }
+  .gustos { grid-template-columns: 1fr 1fr; margin-top: 3.5rem; }
+  .gusto:nth-of-type(1) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .gusto:nth-of-type(2), .gusto:nth-of-type(3) { aspect-ratio: 1; }
+  .pasos-grilla { grid-template-columns: 1fr; gap: 2.5rem; }
+  .pasos-foto { aspect-ratio: 16 / 10; }
+}
+
+@media (max-width: 640px) {
+  .seccion { padding: 4.5rem 0 5rem; }
+  .cierre { padding: 5.5rem 0; }
+  .gusto figcaption { font-size: 1.1rem; left: 1rem; right: 1rem; }
+  .acceso-caja { grid-template-columns: 1fr; }
+  .acceso-foto { min-height: 210px; }
+  .acceso-contenido { padding: 2.2rem 1.5rem; }
 }

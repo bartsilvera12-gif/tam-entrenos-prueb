@@ -9,12 +9,13 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23d81f2a'/><path d='M16 22h32M16 32h24M16 42h16' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="estilos.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
+  <a href="#perfil" class="saltar">Saltar al contenido</a>
   <div class="progreso" aria-hidden="true"></div>
 
   <header class="encabezado">
@@ -62,6 +63,9 @@
         </div>
 
         <div class="chat-envoltura aparecer" style="--i:3">
+          <figure class="portada-foto" aria-hidden="true">
+            <img src="img/cafe-rojo.jpg" alt="" width="720" height="900">
+          </figure>
           <div class="chat-demo" aria-label="Ejemplo de conversación">
             <div class="chat-cabecera">
               <div class="avatar-mini" aria-hidden="true"></div>
@@ -166,11 +170,35 @@
           </div>
         </div>
       </div>
+
+      <div class="contenedor gustos">
+        <p class="etiqueta gustos-titulo revelar">Lo que le gusta a Amara</p>
+        <figure class="gusto revelar" style="--d:0s">
+          <img src="img/cocina.jpg" alt="Tabla de cocina con verduras frescas y especias" width="900" height="700" loading="lazy">
+          <figcaption><span>01</span>Cocinar los domingos</figcaption>
+        </figure>
+        <figure class="gusto revelar" style="--d:.12s">
+          <img src="img/cafe-charla.jpg" alt="Taza de café con leche sobre una mesa de madera" width="700" height="700" loading="lazy">
+          <figcaption><span>02</span>Charlas largas con café</figcaption>
+        </figure>
+        <figure class="gusto revelar" style="--d:.24s">
+          <img src="img/libro.jpg" alt="Libro abierto sobre una mesa" width="700" height="700" loading="lazy">
+          <figcaption><span>03</span>Historias sin apuro</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="como-funciona" class="seccion seccion-suave">
-      <div class="contenedor">
-        <div class="titulo-seccion">
+      <div class="contenedor pasos-grilla">
+        <figure class="pasos-foto revelar desde-izq">
+          <img src="img/telefono.jpg" alt="Teléfono apoyado sobre una mesa" width="800" height="1000" loading="lazy">
+          <figcaption>
+            <span class="punto-vivo"></span>
+            Todo pasa en una conversación privada, desde tu teléfono.
+          </figcaption>
+        </figure>
+        <div>
+        <div class="titulo-seccion titulo-izq">
           <p class="etiqueta revelar">Cómo funciona</p>
           <h2 class="revelar" style="--d:.08s">Tres pasos y <em>empiezas a conversar</em></h2>
         </div>
@@ -200,6 +228,7 @@
             <p>Desde tu cuenta, en una conversación privada que solo ves tú. Tu historial queda guardado.</p>
           </li>
         </ol>
+        </div>
       </div>
     </section>
 
@@ -252,6 +281,7 @@
           <p class="estado-ahora" id="estado-ahora" hidden><span class="punto-vivo"></span><span id="estado-texto"></span></p>
         </div>
         <ul class="horarios revelar desde-der" style="--d:.1s">
+          <li class="horarios-foto" aria-hidden="true"><img src="img/reloj.jpg" alt="" width="1000" height="420" loading="lazy"></li>
           <li data-dias="1,2,3,4,5" data-desde="10:00" data-hasta="22:00"><span>Lunes a viernes</span><strong>10:00 – 22:00</strong></li>
           <li data-dias="6" data-desde="12:00" data-hasta="20:00"><span>Sábados</span><strong>12:00 – 20:00</strong></li>
           <li data-dias="0"><span>Domingos y feriados</span><strong>Descanso</strong></li>
@@ -319,6 +349,7 @@
     </section>
 
     <section class="seccion cierre">
+      <img class="cierre-foto" src="img/luces.jpg" alt="" width="1600" height="800" loading="lazy" aria-hidden="true">
       <div class="anillos" aria-hidden="true"><span></span><span></span><span></span></div>
       <div class="contenedor angosto centro">
         <h2 class="revelar">Amara te está esperando <em>del otro lado</em></h2>
