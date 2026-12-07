@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EntreNos · Compañía por mensajes de texto</title>
+  <meta name="description" content="Conversaciones privadas por texto con Amara, un personaje ficticio. Planes semanal y mensual. Solo para mayores de 18 años.">
+  <meta name="theme-color" content="#d81f2a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23d81f2a'/><path d='M16 22h32M16 32h24M16 42h16' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <div class="progreso" aria-hidden="true"></div>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado-fila">
+      <a href="index.html" class="marca" aria-label="EntreNos, inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#d81f2a"/><path d="M16 22h32M16 32h24M16 42h16" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></svg>
+        <span>EntreNos</span>
+      </a>
+      <button class="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="menu">
+        <a href="#perfil">Perfil</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#planes">Planes</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#preguntas">Preguntas</a>
+        <div class="menu-acciones">
+          <a href="acceso.html" class="boton boton-texto">Iniciar sesión</a>
+          <a href="acceso.html" class="boton boton-principal">Registrarse</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="portada">
+      <div class="manchas" aria-hidden="true"><span></span><span></span><span></span></div>
+
+      <div class="contenedor portada-grilla">
+        <div class="portada-texto">
+          <p class="etiqueta etiqueta-pildora aparecer" style="--i:0"><span class="punto-vivo"></span>Compañía virtual · Solo texto · +18</p>
+          <h1 class="aparecer" style="--i:1" aria-label="Alguien con quien conversar, cuando lo necesitas.">Alguien con quien conversar, <em class="escribir" aria-hidden="true" data-frases='["cuando lo necesitas","después de un día largo","sin apuros","sin juicios"]'>cuando lo necesitas</em>.</h1>
+          <p class="bajada aparecer" style="--i:2">Una conversación privada por mensajes, con calma y sin juicios. Cuéntale a Amara cómo fue tu día, comparte lo que te preocupa o simplemente charla un rato.</p>
+          <div class="portada-acciones aparecer" style="--i:3">
+            <a href="#planes" class="boton boton-principal">Ver planes <span class="flecha" aria-hidden="true">→</span></a>
+            <a href="acceso.html" class="boton boton-borde">Crear cuenta</a>
+          </div>
+          <p class="nota-ficticia aparecer" style="--i:4">Amara es un personaje ficticio. Las condiciones del servicio están detalladas más abajo.</p>
+          <div class="cifras aparecer" style="--i:5">
+            <div><strong data-contar="100" data-sufijo=" %">100 %</strong><span>por mensajes de texto</span></div>
+            <div><strong data-contar="6">6</strong><span>días de atención por semana</span></div>
+            <div><strong>0</strong><span>respuestas automáticas</span></div>
+          </div>
+        </div>
+
+        <div class="chat-envoltura aparecer" style="--i:3">
+          <div class="chat-demo" aria-label="Ejemplo de conversación">
+            <div class="chat-cabecera">
+              <div class="avatar-mini" aria-hidden="true"></div>
+              <div>
+                <strong>Amara</strong>
+                <span class="en-linea"><span class="punto-vivo"></span>En horario de atención</span>
+              </div>
+            </div>
+            <div class="chat-cuerpo" id="chat-mensajes">
+              <p class="burbuja ella">Hola, ¿cómo estuvo tu día? Me quedé pensando en lo que me contaste de tu entrevista.</p>
+              <p class="burbuja yo">¡Me fue bien! Creo que me llaman la semana que viene.</p>
+              <p class="burbuja ella">¡Qué alegría! Te lo merecías. ¿Qué fue lo que más te gustó del lugar?</p>
+              <p class="burbuja yo">La gente. Se notaba buen ambiente.</p>
+              <p class="burbuja ella">Eso vale muchísimo. Cuéntame todo cuando te llamen, ¿sí?</p>
+            </div>
+            <div class="chat-pie" aria-hidden="true">
+              <span>Escribe un mensaje…</span>
+              <i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2.5-6.5L4 12z"/></svg></i>
+            </div>
+          </div>
+          <div class="flotante flotante-a" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            Conversación privada
+          </div>
+          <div class="flotante flotante-b" aria-hidden="true">
+            <span class="punto-vivo"></span>
+            Nuevo mensaje de Amara
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cinta" aria-label="Lo que ofrece EntreNos">
+      <div class="cinta-pista">
+        <ul>
+          <li>Solo texto</li>
+          <li>Sin juicios</li>
+          <li>Total discreción</li>
+          <li>Respuestas de una persona real</li>
+          <li>Historial guardado</li>
+          <li>Sin renovación automática</li>
+        </ul>
+        <ul aria-hidden="true">
+          <li>Solo texto</li>
+          <li>Sin juicios</li>
+          <li>Total discreción</li>
+          <li>Respuestas de una persona real</li>
+          <li>Historial guardado</li>
+          <li>Sin renovación automática</li>
+        </ul>
+      </div>
+    </div>
+
+    <section id="perfil" class="seccion">
+      <div class="contenedor perfil-grilla">
+        <div class="perfil-foto revelar desde-izq">
+          <svg viewBox="0 0 300 360" role="img" aria-label="Ilustración del perfil de Amara">
+            <defs>
+              <linearGradient id="fondoFoto" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffe4e6"/>
+                <stop offset="1" stop-color="#f29aa2"/>
+              </linearGradient>
+              <linearGradient id="pelo" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2e1216"/>
+                <stop offset="1" stop-color="#16080b"/>
+              </linearGradient>
+            </defs>
+            <rect width="300" height="360" rx="28" fill="url(#fondoFoto)"/>
+            <circle cx="240" cy="70" r="40" fill="#fff" opacity=".35"/>
+            <path d="M150 70c-52 0-80 38-80 92 0 40 10 80 4 118h152c-6-38 4-78 4-118 0-54-28-92-80-92z" fill="url(#pelo)"/>
+            <ellipse cx="150" cy="160" rx="50" ry="60" fill="#f3c9b0"/>
+            <path d="M100 150c6-44 34-62 58-62 30 0 48 26 46 58-24-6-62-20-80-44-6 18-14 36-24 48z" fill="url(#pelo)"/>
+            <path d="M126 232h48v30h-48z" fill="#e3ad92"/>
+            <path d="M60 360c6-62 44-100 90-100s84 38 90 100z" fill="#d81f2a"/>
+            <path d="M120 262c10 14 50 14 60 0" stroke="#a3121c" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M132 186c10 8 26 8 36 0" stroke="#b3122a" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="118" cy="178" r="8" fill="#f29aa2" opacity=".45"/>
+            <circle cx="182" cy="178" r="8" fill="#f29aa2" opacity=".45"/>
+            <ellipse class="ojo" cx="130" cy="160" rx="4" ry="4.5" fill="#241014"/>
+            <ellipse class="ojo" cx="170" cy="160" rx="4" ry="4.5" fill="#241014"/>
+          </svg>
+          <span class="sello"><span class="punto-vivo"></span>Perfil ficticio</span>
+          <span class="corazon c1" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.1 4 6.2 4c2.3 0 3.8 1.3 5.8 3.5C14 5.3 15.5 4 17.8 4c4.1 0 5.8 4.6 4.2 7.7C19.5 16.4 12 21 12 21z"/></svg></span>
+          <span class="corazon c2" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.1 4 6.2 4c2.3 0 3.8 1.3 5.8 3.5C14 5.3 15.5 4 17.8 4c4.1 0 5.8 4.6 4.2 7.7C19.5 16.4 12 21 12 21z"/></svg></span>
+          <span class="corazon c3" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.6 2.1 4 6.2 4c2.3 0 3.8 1.3 5.8 3.5C14 5.3 15.5 4 17.8 4c4.1 0 5.8 4.6 4.2 7.7C19.5 16.4 12 21 12 21z"/></svg></span>
+        </div>
+
+        <div class="perfil-texto">
+          <p class="etiqueta revelar">Conoce a Amara</p>
+          <h2 class="revelar" style="--d:.08s">Curiosa, cálida y <em>buena para escuchar</em></h2>
+          <p class="revelar" style="--d:.16s">Amara es el personaje con el que vas a conversar. Le encantan las películas viejas, cocinar los domingos y las charlas largas sobre cualquier cosa. Recuerda lo que le cuentas, te pregunta cómo te fue y te responde con tiempo y atención, nunca con mensajes automáticos.</p>
+          <ul class="rasgos">
+            <li class="revelar zoom" style="--d:.2s">Buena conversación</li>
+            <li class="revelar zoom" style="--d:.28s">Sentido del humor</li>
+            <li class="revelar zoom" style="--d:.36s">Sin juicios</li>
+            <li class="revelar zoom" style="--d:.44s">Total discreción</li>
+          </ul>
+
+          <div class="aviso revelar" style="--d:.3s">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <p><strong>Transparencia:</strong> Amara es un personaje ficticio creado para este servicio. Los mensajes los escribe una persona real del equipo de EntreNos, que interpreta al personaje. No es una persona disponible para encuentros, y la fotografía es ilustrativa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="seccion seccion-suave">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <p class="etiqueta revelar">Cómo funciona</p>
+          <h2 class="revelar" style="--d:.08s">Tres pasos y <em>empiezas a conversar</em></h2>
+        </div>
+        <ol class="pasos">
+          <li class="revelar" style="--d:0s">
+            <div class="paso-cabeza">
+              <span class="paso-numero">1</span>
+              <svg class="paso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <h3>Crea tu cuenta</h3>
+            <p>Te registras con tu correo y una contraseña, y confirmas que eres mayor de 18 años.</p>
+          </li>
+          <li class="revelar" style="--d:.15s">
+            <div class="paso-cabeza">
+              <span class="paso-numero">2</span>
+              <svg class="paso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>
+            </div>
+            <h3>Elige tu plan</h3>
+            <p>Semanal o mensual. Una vez confirmado el pago, activamos tu suscripción.</p>
+          </li>
+          <li class="revelar" style="--d:.3s">
+            <div class="paso-cabeza">
+              <span class="paso-numero">3</span>
+              <svg class="paso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+            </div>
+            <h3>Escríbele a Amara</h3>
+            <p>Desde tu cuenta, en una conversación privada que solo ves tú. Tu historial queda guardado.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="planes" class="seccion">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <p class="etiqueta revelar">Planes</p>
+          <h2 class="revelar" style="--d:.08s">Elige cuánto tiempo <em>quieres conversar</em></h2>
+          <p class="revelar" style="--d:.16s">Mensajes ilimitados dentro del horario de atención. Sin renovación automática.</p>
+        </div>
+
+        <div class="planes">
+          <article class="plan revelar" data-inclinar>
+            <h3>Semanal</h3>
+            <p class="plan-duracion">7 días de acceso</p>
+            <p class="precio"><span>G.</span><b data-contar="70000">70.000</b></p>
+            <ul>
+              <li>Chat privado por texto</li>
+              <li>Mensajes ilimitados</li>
+              <li>Historial guardado</li>
+              <li>Ideal para probar</li>
+            </ul>
+            <a href="#" class="boton boton-borde boton-ancho" data-plan="Semanal (7 días, G. 70.000)">Contratar plan semanal</a>
+          </article>
+
+          <article class="plan plan-destacado revelar" style="--d:.15s" data-inclinar>
+            <span class="plan-cinta">Más elegido</span>
+            <h3>Mensual</h3>
+            <p class="plan-duracion">30 días de acceso</p>
+            <p class="precio"><span>G.</span><b data-contar="220000">220.000</b></p>
+            <ul>
+              <li>Chat privado por texto</li>
+              <li>Mensajes ilimitados</li>
+              <li>Historial guardado</li>
+              <li>Ahorras más de un 25 %</li>
+            </ul>
+            <a href="#" class="boton boton-principal boton-ancho" data-plan="Mensual (30 días, G. 220.000)">Contratar plan mensual <span class="flecha" aria-hidden="true">→</span></a>
+          </article>
+        </div>
+        <p class="planes-nota revelar">Precios en guaraníes. La suscripción se activa manualmente al confirmar el pago. Al vencer, puedes seguir leyendo tu historial, pero no enviar mensajes hasta renovar.</p>
+      </div>
+    </section>
+
+    <section id="horarios" class="seccion seccion-suave">
+      <div class="contenedor horarios-grilla">
+        <div>
+          <p class="etiqueta revelar">Horarios de atención</p>
+          <h2 class="revelar" style="--d:.08s">Cuándo <em>responde</em> Amara</h2>
+          <p class="revelar" style="--d:.16s">Puedes escribir a cualquier hora; tus mensajes quedan guardados. Las respuestas llegan dentro de estos horarios, normalmente en pocos minutos.</p>
+          <p class="estado-ahora" id="estado-ahora" hidden><span class="punto-vivo"></span><span id="estado-texto"></span></p>
+        </div>
+        <ul class="horarios revelar desde-der" style="--d:.1s">
+          <li data-dias="1,2,3,4,5" data-desde="10:00" data-hasta="22:00"><span>Lunes a viernes</span><strong>10:00 – 22:00</strong></li>
+          <li data-dias="6" data-desde="12:00" data-hasta="20:00"><span>Sábados</span><strong>12:00 – 20:00</strong></li>
+          <li data-dias="0"><span>Domingos y feriados</span><strong>Descanso</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="titulo-seccion">
+          <p class="etiqueta revelar">Condiciones del servicio</p>
+          <h2 class="revelar" style="--d:.08s">Lo que incluye <em>y lo que no</em></h2>
+        </div>
+        <div class="condiciones">
+          <div class="condicion si revelar desde-izq">
+            <h3>Incluye</h3>
+            <ul>
+              <li>Conversación privada exclusivamente por mensajes de texto</li>
+              <li>Respuestas escritas por una persona, no por un robot</li>
+              <li>Historial de tu conversación disponible en tu cuenta</li>
+              <li>Confidencialidad: nadie más ve tus mensajes</li>
+            </ul>
+          </div>
+          <div class="condicion no revelar desde-der" style="--d:.1s">
+            <h3>No incluye</h3>
+            <ul>
+              <li>Llamadas, audios ni videollamadas</li>
+              <li>Envío de fotos o archivos</li>
+              <li>Encuentros en persona ni datos de contacto personales</li>
+              <li>Contenido sexual explícito</li>
+            </ul>
+          </div>
+        </div>
+        <p class="centro revelar"><a href="condiciones.html" class="enlace">Leer términos completos y política de privacidad</a></p>
+      </div>
+    </section>
+
+    <section id="preguntas" class="seccion seccion-suave">
+      <div class="contenedor angosto">
+        <div class="titulo-seccion">
+          <p class="etiqueta revelar">Preguntas frecuentes</p>
+          <h2 class="revelar" style="--d:.08s">Antes de <em>empezar</em></h2>
+        </div>
+        <details class="revelar">
+          <summary>¿Amara es una persona real?</summary>
+          <p>Amara es un personaje ficticio. Detrás hay una persona real del equipo que escribe cada respuesta, pero el nombre, la foto y la historia del personaje son inventados.</p>
+        </details>
+        <details class="revelar" style="--d:.06s">
+          <summary>¿Cómo pago y cuándo se activa mi plan?</summary>
+          <p>Al contratar, te escribimos con los datos de pago. Apenas lo confirmamos activamos tu suscripción y ves en tu perfil el plan, su estado y la fecha de vencimiento.</p>
+        </details>
+        <details class="revelar" style="--d:.12s">
+          <summary>¿Qué pasa cuando vence mi plan?</summary>
+          <p>Tu historial sigue guardado y puedes leerlo, pero el envío de mensajes se pausa hasta que renueves. No hay cobros automáticos.</p>
+        </details>
+        <details class="revelar" style="--d:.18s">
+          <summary>¿Quién puede ver mis mensajes?</summary>
+          <p>Solo tú y la persona que interpreta a Amara. No compartimos tus conversaciones ni tus datos con terceros.</p>
+        </details>
+        <details class="revelar" style="--d:.24s">
+          <summary>¿Puedo pedir que borren mi conversación?</summary>
+          <p>Sí. Escríbenos y eliminamos tu historial y tu cuenta. Los detalles están en la política de privacidad.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="seccion cierre">
+      <div class="anillos" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="contenedor angosto centro">
+        <h2 class="revelar">Amara te está esperando <em>del otro lado</em></h2>
+        <p class="revelar" style="--d:.1s">Crea tu cuenta, elige un plan y empieza tu primera conversación.</p>
+        <div class="portada-acciones centrar revelar" style="--d:.2s">
+          <a href="#planes" class="boton boton-blanco">Contratar un plan <span class="flecha" aria-hidden="true">→</span></a>
+          <a href="acceso.html" class="boton boton-borde-claro">Iniciar sesión</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-grilla">
+      <div>
+        <p class="pie-marca">EntreNos</p>
+        <p>Compañía virtual por mensajes de texto. Servicio exclusivo para mayores de 18 años. Amara es un personaje ficticio.</p>
+      </div>
+      <div>
+        <p class="pie-titulo">Información</p>
+        <a href="condiciones.html">Términos y condiciones</a>
+        <a href="condiciones.html#privacidad">Política de privacidad</a>
+        <a href="condiciones.html#conservacion">Conservación de conversaciones</a>
+      </div>
+      <div>
+        <p class="pie-titulo">Contacto</p>
+        <a href="mailto:hola@entrenos.com">hola@entrenos.com</a>
+        <a href="#" data-plan="">WhatsApp comercial</a>
+      </div>
+    </div>
+    <p class="pie-legal contenedor">© <span id="anio"></span> EntreNos. Todos los derechos reservados.</p>
+  </footer>
+
+  <a href="#" class="boton-flotante" data-plan="" aria-label="Contratar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg>
+    <span>Contratar</span>
+  </a>
+
+  <div class="edad" id="edad" hidden>
+    <div class="edad-caja" role="dialog" aria-modal="true" aria-labelledby="edad-titulo">
+      <p class="etiqueta">Solo mayores de edad</p>
+      <h2 id="edad-titulo">¿Tienes 18 años o más?</h2>
+      <p>Este servicio está dirigido exclusivamente a personas adultas.</p>
+      <div class="edad-botones">
+        <button class="boton boton-principal" id="edad-si">Sí, soy mayor de 18</button>
+        <button class="boton boton-borde" id="edad-no">No</button>
+      </div>
+      <p class="edad-rechazo" id="edad-rechazo" hidden>Lo sentimos, no puedes acceder a este servicio.</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+// Datos de contacto: reemplazar por los reales
+const WHATSAPP = "595981123456";
+// Zona horaria en la que se cumplen los horarios de atención
+const ZONA_HORARIA = "America/Asuncion";
+
+const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const puntero = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const conObservador = "IntersectionObserver" in window;
+
+// Números con punto de miles (70.000)
+const conPuntos = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+// Año en el pie
+document.querySelectorAll("#anio").forEach(el => {
+  el.textContent = new Date().getFullYear();
+});
+
+// Menú en celulares
+const botonMenu = document.querySelector(".menu-boton");
+const menu = document.getElementById("menu");
+if (botonMenu && menu) {
+  const cerrarMenu = () => {
+    menu.classList.remove("abierto");
+    botonMenu.setAttribute("aria-expanded", "false");
+    botonMenu.setAttribute("aria-label", "Abrir menú");
+  };
+  botonMenu.addEventListener("click", () => {
+    const abierto = menu.classList.toggle("abierto");
+    botonMenu.setAttribute("aria-expanded", abierto);
+    botonMenu.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+  });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", cerrarMenu));
+}
+
+// Botones de contratación: abren WhatsApp con el mensaje armado
+document.querySelectorAll("[data-plan]").forEach(boton => {
+  const plan = boton.dataset.plan;
+  const texto = plan
+    ? `Hola, quiero contratar el plan ${plan} de EntreNos. Soy mayor de 18 años. ¿Cómo realizo el pago?`
+    : "Hola, quiero información para contratar un plan de EntreNos. Soy mayor de 18 años.";
+  boton.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+  boton.target = "_blank";
+  boton.rel = "noopener";
+});
+
+// Barra de progreso, encabezado compacto y botón flotante
+const progreso = document.querySelector(".progreso");
+const encabezado = document.querySelector(".encabezado");
+const botonFlotante = document.querySelector(".boton-flotante");
+let desplazamientoPendiente = false;
+
+function alDesplazar() {
+  const y = window.scrollY;
+  const maximo = document.documentElement.scrollHeight - window.innerHeight;
+  if (progreso) progreso.style.transform = `scaleX(${maximo > 0 ? Math.min(y / maximo, 1) : 0})`;
+  if (encabezado) encabezado.classList.toggle("con-sombra", y > 10);
+  if (botonFlotante) botonFlotante.classList.toggle("visible", y > 700);
+  desplazamientoPendiente = false;
+}
+window.addEventListener("scroll", () => {
+  if (!desplazamientoPendiente) {
+    desplazamientoPendiente = true;
+    requestAnimationFrame(alDesplazar);
+  }
+}, { passive: true });
+alDesplazar();
+
+// Menú: resalta la sección visible
+const enlacesMenu = document.querySelectorAll('.menu > a[href^="#"]');
+if (enlacesMenu.length && conObservador) {
+  const mapa = new Map();
+  enlacesMenu.forEach(a => {
+    const seccion = document.querySelector(a.getAttribute("href"));
+    if (seccion) mapa.set(seccion, a);
+  });
+  const espia = new IntersectionObserver(entradas => {
+    entradas.forEach(e => {
+      if (e.isIntersecting) {
+        enlacesMenu.forEach(a => a.classList.remove("activo"));
+        mapa.get(e.target).classList.add("activo");
+      }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  mapa.forEach((a, seccion) => espia.observe(seccion));
+}
+
+// Aparición de elementos al bajar
+const revelables = document.querySelectorAll(".revelar");
+if (conObservador && !reducido) {
+  const observador = new IntersectionObserver((entradas, obs) => {
+    entradas.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  revelables.forEach(el => observador.observe(el));
+} else {
+  revelables.forEach(el => el.classList.add("visible"));
+}
+
+// Números que cuentan hacia arriba
+if (conObservador && !reducido) {
+  document.querySelectorAll("[data-contar]").forEach(el => {
+    const meta = Number(el.dataset.contar);
+    const sufijo = el.dataset.sufijo || "";
+    const redondeo = meta >= 10000 ? 1000 : 1;
+    el.textContent = "0" + sufijo;
+    const obs = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      obs.disconnect();
+      const inicio = performance.now();
+      const duracion = 1400;
+      const paso = t => {
+        const p = Math.min((t - inicio) / duracion, 1);
+        const valor = Math.round(meta * (1 - Math.pow(1 - p, 3)) / redondeo) * redondeo;
+        el.textContent = conPuntos(p < 1 ? valor : meta) + sufijo;
+        if (p < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }, { threshold: 0.6 });
+    obs.observe(el);
+  });
+}
+
+// Frases que se escriben solas en el título
+const escribir = document.querySelector("[data-frases]");
+if (escribir && !reducido) {
+  const frases = JSON.parse(escribir.dataset.frases);
+  let indice = 0;
+  let letras = frases[0].length;
+  let borrando = true;
+
+  function ciclo() {
+    const frase = frases[indice];
+    if (borrando) {
+      letras--;
+      escribir.textContent = frase.slice(0, letras);
+      if (letras <= 0) {
+        borrando = false;
+        indice = (indice + 1) % frases.length;
+        setTimeout(ciclo, 350);
+        return;
+      }
+      setTimeout(ciclo, 35);
+    } else {
+      letras++;
+      escribir.textContent = frase.slice(0, letras);
+      if (letras >= frase.length) {
+        borrando = true;
+        setTimeout(ciclo, 2600);
+        return;
+      }
+      setTimeout(ciclo, 70);
+    }
+  }
+  setTimeout(ciclo, 3200);
+}
+
+// Chat de ejemplo que se escribe en vivo
+const chat = document.getElementById("chat-mensajes");
+if (chat && !reducido) {
+  const mensajes = [...chat.querySelectorAll(".burbuja")].map(p => ({
+    quien: p.classList.contains("yo") ? "yo" : "ella",
+    texto: p.textContent
+  }));
+  const esperar = ms => new Promise(r => setTimeout(r, ms));
+
+  async function reproducir() {
+    while (true) {
+      chat.innerHTML = "";
+      chat.classList.remove("desvanecer");
+      await esperar(700);
+      for (const m of mensajes) {
+        if (m.quien === "ella") {
+          const escribiendo = document.createElement("p");
+          escribiendo.className = "escribiendo";
+          escribiendo.innerHTML = "<span></span><span></span><span></span>";
+          chat.appendChild(escribiendo);
+          await esperar(1500);
+          escribiendo.remove();
+        } else {
+          await esperar(900);
+        }
+        const burbuja = document.createElement("p");
+        burbuja.className = "burbuja " + m.quien;
+        burbuja.textContent = m.texto;
+        chat.appendChild(burbuja);
+        await esperar(1100);
+      }
+      await esperar(4000);
+      chat.classList.add("desvanecer");
+      await esperar(600);
+    }
+  }
+  reproducir();
+}
+
+// Luz que sigue al mouse en la portada
+const portada = document.querySelector(".portada");
+if (portada && puntero && !reducido) {
+  portada.addEventListener("pointermove", e => {
+    const r = portada.getBoundingClientRect();
+    portada.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    portada.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+}
+
+// Tarjetas de planes que se inclinan
+if (puntero && !reducido) {
+  document.querySelectorAll("[data-inclinar]").forEach(el => {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      el.style.setProperty("--ry", ((x - 0.5) * 10).toFixed(2) + "deg");
+      el.style.setProperty("--rx", ((0.5 - y) * 10).toFixed(2) + "deg");
+      el.style.setProperty("--px", (x * 100) + "%");
+      el.style.setProperty("--py", (y * 100) + "%");
+    });
+    el.addEventListener("pointerleave", () => {
+      el.style.setProperty("--rx", "0deg");
+      el.style.setProperty("--ry", "0deg");
+    });
+  });
+}
+
+// Onda al tocar los botones
+if (!reducido) {
+  document.querySelectorAll(".boton").forEach(boton => {
+    boton.addEventListener("pointerdown", e => {
+      const r = boton.getBoundingClientRect();
+      const d = Math.max(r.width, r.height);
+      const onda = document.createElement("span");
+      onda.className = "onda";
+      onda.style.width = onda.style.height = d + "px";
+      onda.style.left = (e.clientX - r.left - d / 2) + "px";
+      onda.style.top = (e.clientY - r.top - d / 2) + "px";
+      boton.appendChild(onda);
+      onda.addEventListener("animationend", () => onda.remove());
+    });
+  });
+}
+
+// Horarios: día de hoy y estado en vivo
+const filasHorario = document.querySelectorAll(".horarios li[data-dias]");
+const estadoAhora = document.getElementById("estado-ahora");
+const estadoTexto = document.getElementById("estado-texto");
+
+function horaEnZona() {
+  try {
+    const partes = new Intl.DateTimeFormat("en-US", {
+      timeZone: ZONA_HORARIA,
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(new Date());
+    const dato = tipo => partes.find(p => p.type === tipo).value;
+    const dias = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    return { dia: dias[dato("weekday")], minutos: Number(dato("hour")) % 24 * 60 + Number(dato("minute")) };
+  } catch (e) {
+    const ahora = new Date();
+    return { dia: ahora.getDay(), minutos: ahora.getHours() * 60 + ahora.getMinutes() };
+  }
+}
+
+const aMinutos = texto => {
+  const [h, m] = texto.split(":").map(Number);
+  return h * 60 + m;
+};
+
+function actualizarHorario() {
+  if (!filasHorario.length) return;
+  const { dia, minutos } = horaEnZona();
+  let abierto = false;
+  filasHorario.forEach(fila => {
+    const dias = fila.dataset.dias.split(",").map(Number);
+    const esHoy = dias.includes(dia);
+    fila.classList.toggle("hoy", esHoy);
+    if (esHoy && fila.dataset.desde && fila.dataset.hasta) {
+      abierto = minutos >= aMinutos(fila.dataset.desde) && minutos < aMinutos(fila.dataset.hasta);
+    }
+  });
+  if (estadoAhora && estadoTexto) {
+    estadoAhora.hidden = false;
+    estadoAhora.classList.toggle("cerrado", !abierto);
+    estadoTexto.textContent = abierto
+      ? "Amara está respondiendo ahora"
+      : "Fuera de horario: tu mensaje se responde en el próximo turno";
+  }
+}
+actualizarHorario();
+setInterval(actualizarHorario, 60000);
+
+// Preguntas frecuentes que se abren con suavidad
+if (!reducido && "animate" in Element.prototype) {
+  document.querySelectorAll("details").forEach(detalle => {
+    const resumen = detalle.querySelector("summary");
+    resumen.addEventListener("click", e => {
+      e.preventDefault();
+      if (detalle.dataset.animando) return;
+      detalle.dataset.animando = "1";
+      detalle.style.overflow = "hidden";
+      const desde = detalle.offsetHeight;
+      let hasta;
+      const cerrando = detalle.open;
+      if (cerrando) {
+        detalle.classList.add("cerrando");
+        hasta = resumen.offsetHeight + (detalle.offsetHeight - detalle.clientHeight);
+      } else {
+        detalle.open = true;
+        hasta = detalle.offsetHeight;
+      }
+      const anim = detalle.animate(
+        { height: [desde + "px", hasta + "px"] },
+        { duration: 380, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" }
+      );
+      anim.onfinish = () => {
+        if (cerrando) detalle.open = false;
+        detalle.classList.remove("cerrando");
+        anim.cancel();
+        detalle.style.overflow = "";
+        delete detalle.dataset.animando;
+      };
+    });
+  });
+}
+
+// Confirmación de mayoría de edad (solo en la portada)
+const edad = document.getElementById("edad");
+if (edad) {
+  let confirmado = false;
+  try { confirmado = localStorage.getItem("entrenos-edad") === "si"; } catch (e) {}
+
+  if (!confirmado) {
+    edad.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  document.getElementById("edad-si").addEventListener("click", () => {
+    try { localStorage.setItem("entrenos-edad", "si"); } catch (e) {}
+    const cerrar = () => {
+      edad.hidden = true;
+      edad.classList.remove("saliendo");
+      document.body.style.overflow = "";
+    };
+    if (reducido) {
+      cerrar();
+    } else {
+      edad.classList.add("saliendo");
+      setTimeout(cerrar, 350);
+    }
+  });
+
+  document.getElementById("edad-no").addEventListener("click", () => {
+    document.getElementById("edad-rechazo").hidden = false;
+    document.querySelector(".edad-botones").hidden = true;
+  });
+}

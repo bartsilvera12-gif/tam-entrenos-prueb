@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Términos, privacidad y conservación · EntreNos</title>
+  <meta name="theme-color" content="#d81f2a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23d81f2a'/><path d='M16 22h32M16 32h24M16 42h16' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <div class="progreso" aria-hidden="true"></div>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado-fila">
+      <a href="index.html" class="marca" aria-label="EntreNos, inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#d81f2a"/><path d="M16 22h32M16 32h24M16 42h16" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></svg>
+        <span>EntreNos</span>
+      </a>
+      <a href="index.html" class="boton boton-texto">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <main class="seccion">
+    <article class="contenedor legal legal-entrada">
+      <p class="etiqueta">Información legal</p>
+      <h1>Términos, privacidad y <em>conservación de conversaciones</em></h1>
+      <p class="legal-fecha">Última actualización: borrador para revisión legal.</p>
+
+      <nav class="legal-indice" aria-label="Índice">
+        <a href="#terminos">Términos y condiciones</a>
+        <a href="#privacidad">Política de privacidad</a>
+        <a href="#conservacion">Conservación de conversaciones</a>
+      </nav>
+
+      <section id="terminos">
+        <h2>Términos y condiciones</h2>
+        <h3>1. Naturaleza del servicio</h3>
+        <p>EntreNos ofrece un servicio de compañía virtual por mensajes de texto. "Amara" es un personaje ficticio: su nombre, imagen e historia son inventados. Las respuestas las escribe una persona real del equipo que interpreta al personaje. El servicio no constituye terapia, asesoramiento profesional ni una relación personal fuera de la plataforma.</p>
+        <h3>2. Mayoría de edad</h3>
+        <p>El servicio es exclusivo para personas mayores de 18 años. Al registrarte declaras cumplir este requisito. Podemos cancelar cualquier cuenta si tenemos indicios de que pertenece a una persona menor de edad.</p>
+        <h3>3. Alcance</h3>
+        <p>La comunicación es exclusivamente por texto. No se ofrecen llamadas, audios, videollamadas, envío de imágenes, encuentros presenciales ni contenido sexual explícito. No se intercambian datos de contacto personales.</p>
+        <h3>4. Planes y pagos</h3>
+        <p>El plan semanal tiene una vigencia de 7 días y un precio de G. 70.000; el plan mensual tiene una vigencia de 30 días y un precio de G. 220.000. La vigencia se cuenta desde la activación, que se realiza tras confirmar el pago. No hay renovación automática. Al vencer el plan, el envío de mensajes se pausa hasta la renovación, y el historial sigue disponible para su lectura.</p>
+        <h3>5. Horarios</h3>
+        <p>Las respuestas se envían dentro del horario de atención publicado. Los mensajes recibidos fuera de ese horario se responden en el siguiente turno.</p>
+        <h3>6. Uso adecuado</h3>
+        <p>No está permitido enviar contenido ilegal, amenazas, acoso, ni intentar obtener datos personales de quien interpreta al personaje. El incumplimiento puede implicar la suspensión de la cuenta sin reembolso.</p>
+        <h3>7. Bienestar</h3>
+        <p>Si atraviesas una situación de crisis o riesgo, comunícate con los servicios de emergencia o una línea de ayuda de tu país. Este servicio no reemplaza la atención profesional.</p>
+      </section>
+
+      <section id="privacidad">
+        <h2>Política de privacidad</h2>
+        <p>Recopilamos tu correo electrónico, tu contraseña (guardada de forma cifrada), el historial de tu conversación y los datos de tus pagos (fecha, plan y monto). Usamos esta información solo para prestar el servicio, gestionar tu suscripción y responder tus mensajes.</p>
+        <p>Tu conversación solo es visible para ti y para la persona que interpreta a Amara. No vendemos ni compartimos tus datos con terceros, salvo con los proveedores técnicos necesarios para operar la plataforma o cuando la ley lo exija.</p>
+        <p>Puedes solicitar acceso, corrección o eliminación de tus datos escribiendo a <a href="mailto:hola@entrenos.com" class="enlace">hola@entrenos.com</a>.</p>
+      </section>
+
+      <section id="conservacion">
+        <h2>Conservación de conversaciones</h2>
+        <p>Guardamos el historial de tu conversación mientras tu cuenta esté activa y hasta 12 meses después del vencimiento de tu última suscripción. Pasado ese plazo se elimina de forma definitiva. Puedes pedir la eliminación anticipada en cualquier momento.</p>
+      </section>
+
+      <p class="legal-aviso">Este texto es un modelo orientativo y debe ser revisado por un profesional según la legislación del país donde opera el servicio.</p>
+    </article>
+  </main>
+
+  <footer class="pie">
+    <p class="pie-legal contenedor">© <span id="anio"></span> EntreNos · Servicio exclusivo para mayores de 18 años.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
