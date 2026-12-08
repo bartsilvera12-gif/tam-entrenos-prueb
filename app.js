@@ -35,7 +35,7 @@ if (botonMenu && menu) {
 // Botones de contratación: abren WhatsApp con el mensaje armado
 document.querySelectorAll("[data-plan]").forEach(boton => {
   const plan = boton.dataset.plan;
-  const texto = plan
+  const texto = boton.dataset.mensaje ? boton.dataset.mensaje : plan
     ? `Hola, quiero contratar el plan ${plan} de EntreNos. Soy mayor de 18 años. ¿Cómo realizo el pago?`
     : "Hola, quiero información para contratar un plan de EntreNos. Soy mayor de 18 años.";
   boton.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
