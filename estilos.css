@@ -2788,3 +2788,124 @@ h1 em, h2 em {
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 }
+
+/* =====================================================================
+   Celular: mismas interacciones, adaptadas al dedo y al desplazamiento
+   ===================================================================== */
+
+/* Corazones que saltan al tocar */
+.chispa {
+  position: absolute;
+  z-index: 3;
+  width: calc(16px * var(--e, 1));
+  aspect-ratio: 1;
+  margin: -8px 0 0 -8px;
+  background: var(--rojo);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: chispa .95s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+.cierre .chispa { background: #fff; }
+@keyframes chispa {
+  from { transform: translate3d(0, 0, 0) scale(.3) rotate(0deg); opacity: 1; }
+  to { transform: translate3d(var(--dx), var(--dy), 0) scale(1.15) rotate(var(--g)); opacity: 0; }
+}
+
+/* El fondo y las piezas flotantes responden al giro del teléfono */
+.ambiente span {
+  translate: calc(var(--gx, 0) * -30px) calc(var(--gy, 0) * -30px);
+  transition: translate .3s ease-out;
+}
+.perfil-globo { transform: translate3d(calc(var(--gx, 0) * 14px), calc(var(--gy, 0) * 10px), 0); transition: transform .3s ease-out; }
+.perfil-chip { transform: translate3d(calc(var(--gx, 0) * -12px), calc(var(--gy, 0) * -8px), 0); transition: transform .3s ease-out; }
+.perfil-foto .perfil-sello { transform: translate3d(calc(var(--gx, 0) * 10px), calc(var(--gy, 0) * -10px), 0); transition: transform .3s ease-out; }
+
+/* Puntos de avance de los pasos (solo se ven en celular) */
+.camino-puntos { display: none; }
+
+/* Pantallas táctiles: el elemento del centro se destaca y todo responde al toque */
+@media (hover: none) {
+  .js .gusto.revelar.visible.enfoque { --d: 0s; rotate: 0deg; scale: 1.05; z-index: 3; }
+  .tramo .vineta, .tramo-numero { transition: transform .5s var(--curva), box-shadow .5s var(--curva), scale .5s var(--curva); }
+  .tramo.enfoque .vineta { transform: translateY(-6px); box-shadow: var(--sombra); }
+  .tramo.enfoque .tramo-numero { scale: 1.18; transform-origin: left bottom; }
+  .plan h3, .condicion h3 { transition: translate .5s var(--curva); }
+  .plan.enfoque h3, .condicion.enfoque h3 { translate: 6px 0; }
+  .plan .precio { transition: scale .5s var(--curva); transform-origin: left center; }
+  .plan.enfoque .precio { scale: 1.06; }
+  .preguntas-lista details { transition: translate .5s var(--curva); }
+  .preguntas-lista details.enfoque { translate: 6px 0; }
+  .horarios li .dia, .horarios li strong { transition: translate .4s var(--curva); }
+  .horarios li.enfoque .dia { translate: 5px 0; }
+  .horarios li.enfoque strong { translate: -5px 0; }
+
+  .boton:active { scale: .96; }
+  .gusto:active { scale: .97; }
+  .contacto-opciones a:active { color: var(--rojo); padding-left: .6rem; }
+  details summary:active { color: var(--rojo); }
+}
+
+@media (max-width: 900px) {
+  /* Más liviano: sin desenfoque al aparecer ni mezcla en el grano */
+  .js .revelar { filter: none; }
+  body::before { mix-blend-mode: normal; opacity: .035; }
+  .palabra { filter: none; }
+}
+
+@media (max-width: 700px) {
+  /* Pasos deslizables */
+  .camino {
+    display: flex;
+    max-width: none;
+    gap: 1rem;
+    margin-inline: -1.25rem;
+    padding: .6rem 1.25rem 1.2rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+  .camino::-webkit-scrollbar { display: none; }
+  .camino .tramo { flex: 0 0 84%; scroll-snap-align: start; }
+  .js .camino .tramo.revelar { opacity: 1; translate: 0 0; --d: 0s !important; }
+  .camino-puntos {
+    display: flex;
+    justify-content: center;
+    gap: .2rem;
+    margin-top: .2rem;
+  }
+  .camino-puntos button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .camino-puntos button::before {
+    content: "";
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: auto;
+    border-radius: 999px;
+    background: var(--rosado-2);
+    transition: width .4s var(--curva), background-color .3s;
+  }
+  .camino-puntos button.activo::before { width: 26px; background: var(--rojo); }
+
+  /* Portada más compacta: el chat aparece antes */
+  .portada { padding-top: 3rem; }
+  .hechos { margin-top: 1.4rem; }
+}
+
+@media (max-width: 900px) {
+  /* En celular nada entra de costado: evita el desborde lateral */
+  .js .revelar.desde-izq:not(.visible),
+  .js .revelar.desde-der:not(.visible) { translate: 0 40px; }
+  /* El título de la primera foto va arriba para que no lo tape la segunda */
+  .gusto:nth-of-type(1) figcaption { top: 1.1rem; bottom: auto; }
+  .gusto:nth-of-type(1)::after { background: linear-gradient(180deg, rgba(46, 8, 12, .7), transparent 55%); }
+}

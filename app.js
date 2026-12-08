@@ -51,8 +51,18 @@ let desplazamientoPendiente = false;
 
 // Elementos que se desplazan a otra velocidad que la página
 const paralajes = reducido ? [] : [...document.querySelectorAll("[data-paralaje], [data-paralaje-x]")];
+const inclinables = reducido ? [] : [...document.querySelectorAll("[data-inclinar]")];
 function moverParalaje() {
   const alto = window.innerHeight;
+  // Sin mouse, la inclinación la marca la posición del elemento en la pantalla
+  if (!puntero) {
+    inclinables.forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > alto) return;
+      const d = Math.max(-1, Math.min(1, (r.top + r.height / 2 - alto / 2) / (alto / 2)));
+      el.style.setProperty("--rx", (d * 14).toFixed(2) + "deg");
+    });
+  }
   paralajes.forEach(el => {
     const r = el.parentElement.getBoundingClientRect();
     if (r.bottom < -200 || r.top > alto + 200) return;
@@ -261,7 +271,7 @@ if (!reducido) {
 
 // Luz suave que acompaña al cursor por toda la página
 const luzCursor = document.querySelector(".luz-cursor");
-if (luzCursor && puntero && !reducido) {
+if (luzCursor && !reducido) {
   let x = window.innerWidth / 2, y = window.innerHeight / 3;
   let destinoX = x, destinoY = y, siguiendo = false;
   const seguir = () => {
@@ -271,22 +281,108 @@ if (luzCursor && puntero && !reducido) {
     if (Math.abs(destinoX - x) + Math.abs(destinoY - y) > 0.5) requestAnimationFrame(seguir);
     else siguiendo = false;
   };
-  window.addEventListener("pointermove", e => {
-    destinoX = e.clientX;
-    destinoY = e.clientY;
+  const llevar = (cx, cy) => {
+    destinoX = cx;
+    destinoY = cy;
     luzCursor.classList.add("activa");
     if (!siguiendo) { siguiendo = true; requestAnimationFrame(seguir); }
+  };
+  window.addEventListener("pointermove", e => llevar(e.clientX, e.clientY), { passive: true });
+  window.addEventListener("pointerdown", e => llevar(e.clientX, e.clientY), { passive: true });
+  window.addEventListener("touchmove", e => {
+    const t = e.touches[0];
+    if (t) llevar(t.clientX, t.clientY);
   }, { passive: true });
+}
+
+// Corazones que saltan al tocar la portada o el cierre
+if (!reducido) {
+  document.querySelectorAll(".portada, .cierre").forEach(zona => {
+    zona.addEventListener("pointerdown", e => {
+      if (e.target.closest("a, button")) return;
+      const r = zona.getBoundingClientRect();
+      for (let i = 0; i < 6; i++) {
+        const chispa = document.createElement("span");
+        chispa.className = "chispa";
+        chispa.style.cssText =
+          `left:${(e.clientX - r.left).toFixed(0)}px;top:${(e.clientY - r.top).toFixed(0)}px;` +
+          `--dx:${(Math.random() * 120 - 60).toFixed(0)}px;--dy:${(-50 - Math.random() * 90).toFixed(0)}px;` +
+          `--e:${(0.6 + Math.random() * 0.9).toFixed(2)};--g:${(Math.random() * 60 - 30).toFixed(0)}deg`;
+        zona.appendChild(chispa);
+        chispa.addEventListener("animationend", () => chispa.remove());
+      }
+    });
+  });
+}
+
+// Pantallas táctiles: lo que en escritorio pasa con el mouse, aquí pasa al desplazar,
+// al tocar o al mover el teléfono
+if (!puntero && !reducido) {
+  // El elemento que cruza el centro de la pantalla se destaca, como un "hover"
+  if (conObservador) {
+    const foco = new IntersectionObserver(entradas => {
+      entradas.forEach(e => e.target.classList.toggle("enfoque", e.isIntersecting));
+    }, { rootMargin: "-36% 0px -36% 0px" });
+    document.querySelectorAll(".gusto, .tramo, .plan, .condicion, .preguntas-lista details, .horarios li")
+      .forEach(el => foco.observe(el));
+  }
+
+  // Al inclinar el teléfono, el fondo y las piezas flotantes se mueven
+  let giroPendiente = false;
+  window.addEventListener("deviceorientation", e => {
+    if (e.gamma == null || e.beta == null || giroPendiente) return;
+    giroPendiente = true;
+    requestAnimationFrame(() => {
+      const limitar = v => Math.max(-1, Math.min(1, v));
+      const gx = limitar(e.gamma / 28);
+      const gy = limitar((e.beta - 45) / 28);
+      document.documentElement.style.setProperty("--gx", gx.toFixed(3));
+      document.documentElement.style.setProperty("--gy", gy.toFixed(3));
+      inclinables.forEach(el => el.style.setProperty("--ry", (gx * 12).toFixed(2) + "deg"));
+      giroPendiente = false;
+    });
+  }, { passive: true });
+}
+
+// Pasos de "cómo funciona": en celular se deslizan de lado, con puntos de avance
+const camino = document.querySelector(".camino");
+if (camino) {
+  const tramos = [...camino.querySelectorAll(".tramo")];
+  const puntos = document.createElement("div");
+  puntos.className = "camino-puntos";
+  tramos.forEach((tramo, i) => {
+    const punto = document.createElement("button");
+    punto.type = "button";
+    punto.setAttribute("aria-label", "Ir al paso " + (i + 1));
+    punto.addEventListener("click", () => {
+      const izquierda = tramo.getBoundingClientRect().left - camino.getBoundingClientRect().left + camino.scrollLeft - 20;
+      camino.scrollTo({ left: izquierda, behavior: reducido ? "auto" : "smooth" });
+    });
+    puntos.appendChild(punto);
+  });
+  camino.after(puntos);
+  if (conObservador) {
+    const vista = new IntersectionObserver(entradas => {
+      entradas.forEach(e => {
+        if (!e.isIntersecting) return;
+        const i = tramos.indexOf(e.target);
+        [...puntos.children].forEach((p, n) => p.classList.toggle("activo", n === i));
+      });
+    }, { root: camino, threshold: 0.6 });
+    tramos.forEach(t => vista.observe(t));
+  }
 }
 
 // Luz que sigue al mouse en la portada
 const portada = document.querySelector(".portada");
-if (portada && puntero && !reducido) {
-  portada.addEventListener("pointermove", e => {
+if (portada && !reducido) {
+  const iluminar = e => {
     const r = portada.getBoundingClientRect();
     portada.style.setProperty("--mx", (e.clientX - r.left) + "px");
     portada.style.setProperty("--my", (e.clientY - r.top) + "px");
-  });
+  };
+  portada.addEventListener("pointermove", iluminar);
+  portada.addEventListener("pointerdown", iluminar);
 }
 
 // Tarjetas de planes que se inclinan
