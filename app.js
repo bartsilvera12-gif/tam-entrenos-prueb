@@ -283,6 +283,13 @@ function actualizarHorario() {
       abierto = minutos >= aMinutos(fila.dataset.desde) && minutos < aMinutos(fila.dataset.hasta);
     }
   });
+  // Marca de la hora actual sobre la escala de 08:00 a 24:00
+  const lista = document.querySelector(".horarios");
+  if (lista) {
+    const posicion = (minutos - 480) / 960 * 100;
+    lista.classList.toggle("con-ahora", posicion >= 0 && posicion <= 100);
+    lista.style.setProperty("--ahora", posicion + "%");
+  }
   if (estadoAhora && estadoTexto) {
     estadoAhora.hidden = false;
     estadoAhora.classList.toggle("cerrado", !abierto);

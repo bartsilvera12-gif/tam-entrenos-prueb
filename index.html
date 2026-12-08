@@ -6,7 +6,7 @@
   <title>EntreNos · Compañía por mensajes de texto</title>
   <meta name="description" content="Conversaciones privadas por texto con Amara, un personaje ficticio. Planes semanal y mensual. Solo para mayores de 18 años.">
   <meta name="theme-color" content="#d81f2a">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23d81f2a'/><path d='M16 22h32M16 32h24M16 42h16' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z' fill='%23d81f2a'/><path d='M32 17a6.5 6.5 0 0 0-3.4 12L26.5 41h11l-2.1-12A6.5 6.5 0 0 0 32 17z' fill='%23fff'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -20,8 +20,8 @@
   <header class="encabezado">
     <div class="contenedor encabezado-fila">
       <a href="index.html" class="marca" aria-label="EntreNos, inicio">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#d81f2a"/><path d="M16 22h32M16 32h24M16 42h16" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/></svg>
-        <span>EntreNos</span>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z" fill="#d81f2a"/><path d="M32 17a6.5 6.5 0 0 0-3.4 12L26.5 41h11l-2.1-12A6.5 6.5 0 0 0 32 17z" fill="#fff"/></svg>
+        <span class="marca-texto">EntreNos<small>lo que hablamos queda en secreto</small></span>
       </a>
       <button class="menu-boton" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
         <span></span><span></span><span></span>
@@ -237,18 +237,33 @@
 
     <section id="horarios" class="seccion seccion-suave">
       <div class="contenedor horarios-grilla">
-        <div>
+        <div class="horarios-intro">
           <p class="etiqueta revelar">Horarios de atención</p>
           <h2 class="revelar" style="--d:.08s">Cuándo <em>responde</em> Amara</h2>
           <p class="revelar" style="--d:.16s">Puedes escribir a cualquier hora; tus mensajes quedan guardados. Las respuestas llegan dentro de estos horarios, normalmente en pocos minutos.</p>
           <p class="estado-ahora" id="estado-ahora" hidden><span class="punto-vivo"></span><span id="estado-texto"></span></p>
+          <p class="horarios-nota revelar" style="--d:.24s">Horarios en hora de Paraguay. Los feriados son días de descanso.</p>
         </div>
-        <ul class="horarios revelar desde-der" style="--d:.1s">
-          <li class="horarios-foto" aria-hidden="true"><img src="img/reloj.jpg" alt="" width="1000" height="420" loading="lazy"></li>
-          <li data-dias="1,2,3,4,5" data-desde="10:00" data-hasta="22:00"><span>Lunes a viernes</span><strong>10:00 – 22:00</strong></li>
-          <li data-dias="6" data-desde="12:00" data-hasta="20:00"><span>Sábados</span><strong>12:00 – 20:00</strong></li>
-          <li data-dias="0"><span>Domingos y feriados</span><strong>Descanso</strong></li>
-        </ul>
+
+        <div class="horarios-panel revelar desde-der" style="--d:.1s">
+          <div class="horarios-foto" aria-hidden="true"><img src="img/reloj.jpg" alt="" width="1000" height="420" loading="lazy"></div>
+          <div class="horarios-cuerpo">
+            <div class="horarios-escala" aria-hidden="true">
+              <span></span>
+              <span class="marcas"><b>08</b><b>12</b><b>16</b><b>20</b><b>24</b></span>
+              <span></span>
+            </div>
+            <ul class="horarios">
+          <li data-dias="1" data-desde="10:00" data-hasta="22:00" style="--ini:12.5%;--ancho:75%"><span class="dia">Lunes</span><span class="pista" aria-hidden="true"><i></i></span><strong>10:00 – 22:00</strong></li>
+          <li data-dias="2" data-desde="10:00" data-hasta="22:00" style="--ini:12.5%;--ancho:75%"><span class="dia">Martes</span><span class="pista" aria-hidden="true"><i></i></span><strong>10:00 – 22:00</strong></li>
+          <li data-dias="3" data-desde="10:00" data-hasta="22:00" style="--ini:12.5%;--ancho:75%"><span class="dia">Miércoles</span><span class="pista" aria-hidden="true"><i></i></span><strong>10:00 – 22:00</strong></li>
+          <li data-dias="4" data-desde="10:00" data-hasta="22:00" style="--ini:12.5%;--ancho:75%"><span class="dia">Jueves</span><span class="pista" aria-hidden="true"><i></i></span><strong>10:00 – 22:00</strong></li>
+          <li data-dias="5" data-desde="10:00" data-hasta="22:00" style="--ini:12.5%;--ancho:75%"><span class="dia">Viernes</span><span class="pista" aria-hidden="true"><i></i></span><strong>10:00 – 22:00</strong></li>
+          <li data-dias="6" data-desde="12:00" data-hasta="20:00" style="--ini:25%;--ancho:50%"><span class="dia">Sábado</span><span class="pista" aria-hidden="true"><i></i></span><strong>12:00 – 20:00</strong></li>
+          <li data-dias="0" class="descanso"><span class="dia">Domingo</span><span class="pista" aria-hidden="true"></span><strong>Descanso</strong></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -337,7 +352,8 @@
   <footer class="pie">
     <div class="contenedor pie-grilla">
       <div>
-        <p class="pie-marca">EntreNos</p>
+        <p class="pie-marca"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z" fill="#d81f2a"/><path d="M32 17a6.5 6.5 0 0 0-3.4 12L26.5 41h11l-2.1-12A6.5 6.5 0 0 0 32 17z" fill="#fff"/></svg>EntreNos</p>
+        <p class="pie-lema">Lo que hablamos queda en secreto.</p>
         <p>Compañía virtual por mensajes de texto. Servicio exclusivo para mayores de 18 años. Amara es un personaje ficticio.</p>
       </div>
       <div>

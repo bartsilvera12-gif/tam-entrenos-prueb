@@ -807,75 +807,6 @@ a { color: inherit; }
   margin: 2.2rem auto 0;
 }
 
-/* ===== Horarios ===== */
-.horarios-grilla {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3.5rem;
-  align-items: center;
-}
-.horarios-grilla > div > p:not(.etiqueta) { color: var(--texto-suave); }
-
-.estado-ahora {
-  display: inline-flex;
-  align-items: center;
-  gap: .65rem;
-  margin: .6rem 0 0;
-  padding: .65rem 1.1rem;
-  border-radius: 999px;
-  background: var(--blanco);
-  border: 1.5px solid var(--rosado-2);
-  font-weight: 600;
-  font-size: .92rem;
-  color: var(--rojo);
-  box-shadow: var(--sombra-suave);
-  animation: burbuja .5s var(--curva) both;
-}
-.estado-ahora[hidden] { display: none; }
-.estado-ahora.cerrado { color: var(--texto-suave); border-color: var(--linea); }
-.estado-ahora.cerrado .punto-vivo { background: #a99c9e; }
-.estado-ahora.cerrado .punto-vivo::after { display: none; }
-
-.horarios {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  background: var(--blanco);
-  border: 1px solid var(--linea);
-  border-radius: var(--radio);
-  overflow: hidden;
-  box-shadow: var(--sombra);
-}
-.horarios li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.25rem 1.6rem;
-  border-bottom: 1px solid var(--linea);
-  transition: background-color .3s, padding-left .3s var(--curva);
-}
-.horarios li:last-child { border-bottom: 0; }
-.horarios li:hover { background: var(--rosado); padding-left: 2rem; }
-.horarios strong { color: var(--rojo); font-weight: 700; }
-.horarios li.hoy {
-  background: var(--rosado);
-  box-shadow: inset 4px 0 0 var(--rojo);
-}
-.horarios li.hoy span::after {
-  content: "Hoy";
-  margin-left: .6rem;
-  font-size: .7rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  background: var(--rojo);
-  color: var(--blanco);
-  padding: .2rem .55rem;
-  border-radius: 999px;
-  vertical-align: 2px;
-}
-
 
 /* ===== Preguntas ===== */
 details {
@@ -1249,7 +1180,6 @@ section[id] { scroll-margin-top: 90px; }
   .planes { grid-template-columns: 1fr; }
   .pie-grilla { grid-template-columns: 1fr; }
   .portada-acciones .boton { flex: 1 1 100%; }
-  .horarios li { flex-direction: column; align-items: flex-start; gap: .2rem; }
   .cifras { gap: 1.4rem; }
   .cifras strong { font-size: 1.7rem; }
   .chat-cuerpo { height: 360px; }
@@ -1474,28 +1404,6 @@ p { text-wrap: pretty; }
 .pasos-grilla .paso-icono { display: none; }
 .pasos-grilla .pasos h3 { margin-bottom: .35rem; }
 
-/* Horarios: foto sobre la lista */
-.horarios li.horarios-foto,
-.horarios li.horarios-foto:hover {
-  position: relative;
-  display: block;
-  padding: 0;
-  height: 160px;
-  background: none;
-}
-.horarios-foto img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.horarios-foto::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(216, 31, 42, .3), rgba(163, 18, 28, .12));
-  mix-blend-mode: multiply;
-}
 
 /* Cierre con foto de fondo */
 .cierre { padding: 8rem 0; }
@@ -1841,7 +1749,6 @@ p { text-wrap: pretty; }
 /* Otros detalles */
 .edad-caja { border-top: 0; border-radius: 20px; }
 .legal-indice a { border-radius: 10px; }
-.estado-ahora { border-radius: 12px; box-shadow: none; }
 
 @media (max-width: 900px) {
   .planes-grilla,
@@ -1943,4 +1850,194 @@ p { text-wrap: pretty; }
     border-top: 2px solid var(--texto);
   }
   .condicion.no { margin-top: 2rem; }
+}
+
+/* ===== Horarios: semana en una escala de horas ===== */
+.horarios-grilla {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  gap: 4.5rem;
+  align-items: center;
+}
+.horarios-intro > p:not(.etiqueta):not(.estado-ahora) { color: var(--texto-suave); }
+.horarios-nota {
+  font-size: .88rem;
+  margin: 1.6rem 0 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rosado-2);
+}
+
+.estado-ahora {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  margin: .4rem 0 0;
+  padding: .65rem 1rem;
+  border-radius: 12px;
+  background: var(--blanco);
+  border: 1px solid var(--rosado-2);
+  font-weight: 600;
+  font-size: .92rem;
+  color: var(--rojo);
+}
+.estado-ahora[hidden] { display: none; }
+.estado-ahora.cerrado { color: var(--texto-suave); }
+.estado-ahora.cerrado .punto-vivo { background: #a99c9e; }
+
+.horarios-panel {
+  background: var(--blanco);
+  border: 1px solid var(--linea);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.horarios-foto {
+  position: relative;
+  height: 150px;
+}
+.horarios-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.horarios-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(216, 31, 42, .3), rgba(163, 18, 28, .12));
+  mix-blend-mode: multiply;
+}
+.horarios-cuerpo { padding: 1.5rem 1.9rem 1.2rem; }
+
+.horarios-escala,
+.horarios li {
+  display: grid;
+  grid-template-columns: 6.4rem 1fr 7.2rem;
+  gap: 1.1rem;
+  align-items: center;
+}
+.horarios-escala { margin-bottom: .5rem; }
+.horarios-escala .marcas {
+  display: flex;
+  justify-content: space-between;
+  font-size: .72rem;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+.horarios-escala b { font-weight: 500; }
+
+.horarios {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.horarios li {
+  padding: .78rem 0;
+  border-top: 1px solid var(--linea);
+}
+.horarios .dia { font-weight: 500; }
+.horarios strong {
+  text-align: right;
+  font-size: .92rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.horarios .descanso .dia,
+.horarios .descanso strong {
+  color: var(--texto-suave);
+  font-weight: 500;
+}
+
+.pista {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, var(--blanco) 2px, transparent 2px) 25% 0 / 25% 100%,
+    var(--gris);
+}
+.pista i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ini);
+  width: var(--ancho);
+  border-radius: 999px;
+  background: #d9c3b6;
+}
+
+.horarios li.hoy .dia { color: var(--rojo); font-weight: 700; }
+.horarios li.hoy .dia::after {
+  content: "hoy";
+  margin-left: .45rem;
+  font-family: var(--titulos);
+  font-style: italic;
+  font-weight: 500;
+  font-size: .9rem;
+}
+.horarios li.hoy .pista i { background: var(--rojo); }
+.horarios.con-ahora li.hoy .pista::after {
+  content: "";
+  position: absolute;
+  left: var(--ahora);
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: var(--texto);
+}
+
+@media (max-width: 640px) {
+  .horarios-cuerpo { padding: 1.2rem 1.1rem .8rem; }
+  .horarios-escala,
+  .horarios li {
+    grid-template-columns: 4.6rem 1fr 5.7rem;
+    gap: .7rem;
+  }
+  .horarios .dia { font-size: .92rem; }
+  .horarios strong { font-size: .8rem; }
+  .horarios li.hoy .dia::after { content: none; }
+  .horarios-foto { height: 120px; }
+}
+
+@media (max-width: 900px) {
+  .horarios-grilla { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+/* ===== Logo: corazón con cerradura ===== */
+.marca { gap: .7rem; }
+.marca svg { width: 40px; height: 40px; }
+.marca:hover svg { transform: scale(1.06); }
+.marca-texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+.marca-texto small {
+  font-family: var(--titulos);
+  font-style: italic;
+  font-weight: 500;
+  font-size: .78rem;
+  letter-spacing: .01em;
+  color: var(--texto-suave);
+  margin-top: .2rem;
+}
+.pie-marca {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .3rem;
+}
+.pie-marca svg { width: 34px; height: 34px; }
+.pie-lema {
+  font-family: var(--titulos);
+  font-style: italic;
+  color: var(--texto);
+  margin-bottom: .8rem;
+}
+
+@media (max-width: 420px) {
+  .marca-texto small { display: none; }
 }
