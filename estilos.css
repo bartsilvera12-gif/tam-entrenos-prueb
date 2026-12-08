@@ -2343,3 +2343,33 @@ h1 { text-wrap: wrap; }
 }
 .fecha-selectores select:invalid,
 .fecha-selectores select.vacio { color: var(--texto-suave); }
+
+/* Contacto por WhatsApp desde la cuenta */
+.cuenta-contacto { margin: 0 0 1.8rem; }
+.cuenta-contacto h2 { font-size: 1.3rem; margin-bottom: .3rem; }
+.cuenta-contacto > p { margin: 0 0 1rem; font-size: .95rem; color: var(--texto-suave); }
+.contacto-opciones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--linea);
+}
+.contacto-opciones li { border-bottom: 1px solid var(--linea); }
+.contacto-opciones a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem .2rem;
+  color: var(--texto);
+  text-decoration: none;
+  transition: color .2s, padding .2s;
+}
+.contacto-opciones strong { display: block; font-weight: 600; }
+.contacto-opciones small { display: block; margin-top: .15rem; font-size: .85rem; color: var(--texto-suave); }
+.contacto-opciones .flecha { color: var(--rojo); transition: transform .2s; }
+.contacto-opciones a:hover { color: var(--rojo); }
+.contacto-opciones a:hover .flecha { transform: translateX(4px); }
+.contacto-opciones a:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; border-radius: 6px; }
+.acceso-sinplan[hidden] { display: none; }
+#vista-cuenta { margin-bottom: 2rem; }

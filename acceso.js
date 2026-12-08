@@ -149,9 +149,30 @@
   const fecha = valor =>
     valor ? new Date(valor).toLocaleDateString("es-PY", { day: "numeric", month: "long", year: "numeric" }) : "—";
 
+  // Contacto por WhatsApp desde la cuenta: cada motivo lleva su mensaje ya escrito.
+  // "vigente" cambia contratar por renovar cuando ya hay un plan activo.
+  const sinPlan = document.getElementById("sinplan");
+  function prepararContacto(correo, vigente) {
+    const verbo = vigente ? "renovar" : "contratar";
+    const mensajes = {
+      semanal: `Hola, tengo una cuenta en EntreNos (${correo}) y quiero ${verbo} el plan Semanal (7 días, G. 70.000). ¿Cómo realizo el pago?`,
+      mensual: `Hola, tengo una cuenta en EntreNos (${correo}) y quiero ${verbo} el plan Mensual (30 días, G. 220.000). ¿Cómo realizo el pago?`,
+      consulta: `Hola, tengo una cuenta en EntreNos (${correo}) y quiero hacer una consulta.`
+    };
+    document.getElementById("motivo-semanal").textContent = vigente ? "Renovar con el plan semanal" : "Quiero el plan semanal";
+    document.getElementById("motivo-mensual").textContent = vigente ? "Renovar con el plan mensual" : "Quiero el plan mensual";
+    vistaCuenta.querySelectorAll("[data-motivo]").forEach(enlace => {
+      enlace.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensajes[enlace.dataset.motivo])}`;
+      enlace.target = "_blank";
+      enlace.rel = "noopener";
+    });
+  }
+
   async function mostrarCuenta(usuario) {
     vistaFormulario.hidden = true;
     vistaCuenta.hidden = false;
+    if (sinPlan) sinPlan.hidden = true;
+    prepararContacto(usuario.email, false);
     titulo.innerHTML = "Tu <em>espacio privado</em>";
     document.getElementById("cuenta-correo").textContent = usuario.email;
 
@@ -184,11 +205,13 @@
           ? "Vencida"
           : actual.estado.charAt(0).toUpperCase() + actual.estado.slice(1);
     document.getElementById("cuenta-vence").textContent = actual ? fecha(actual.vence_en) : "—";
+    prepararContacto(usuario.email, Boolean(vigente));
   }
 
   function mostrarFormulario() {
     vistaCuenta.hidden = true;
     vistaFormulario.hidden = false;
+    if (sinPlan) sinPlan.hidden = false;
     titulo.innerHTML = "Entra a <em>tu espacio privado</em>";
   }
 
