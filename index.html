@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EntreNos · Compañía por mensajes de texto</title>
-  <meta name="description" content="Conversaciones privadas por texto con Amara, un personaje ficticio con una mujer real detrás. Planes semanal y mensual. Solo para mayores de 18 años.">
+  <title>EntreNos · Compañía por WhatsApp</title>
+  <meta name="description" content="Conversaciones privadas por WhatsApp con Amara, un personaje ficticio con una mujer real detrás. Planes semanal y mensual. Solo para mayores de 18 años.">
   <meta name="theme-color" content="#d81f2a">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z' fill='%23d81f2a'/><path d='M32 17a6.5 6.5 0 0 0-3.4 12L26.5 41h11l-2.1-12A6.5 6.5 0 0 0 32 17z' fill='%23fff'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,8 @@
 <body>
 
   <a href="#perfil" class="saltar">Saltar al contenido</a>
+  <div class="progreso" aria-hidden="true"></div>
+  <div class="ambiente" aria-hidden="true"><span></span><span></span><span></span><i class="luz-cursor"></i></div>
 
   <header class="encabezado">
     <div class="contenedor encabezado-fila">
@@ -42,28 +44,29 @@
 
   <main>
     <section class="portada">
+      <div class="corazones" aria-hidden="true"></div>
 
       <div class="contenedor portada-grilla">
         <div class="portada-texto">
           <h1 class="aparecer" style="--i:1">Alguien con quien conversar,<br><em>cuando lo necesitas</em>.</h1>
-          <p class="bajada aparecer" style="--i:2">Una conversación privada por mensajes, con calma y sin juicios. Cuéntale a Amara cómo fue tu día, comparte lo que te preocupa o simplemente charla un rato.</p>
+          <p class="bajada aparecer" style="--i:2">Una conversación privada por WhatsApp, con calma y sin juicios. Cuéntale a Amara cómo fue tu día, comparte lo que te preocupa o simplemente charla un rato.</p>
           <div class="portada-acciones aparecer" style="--i:3">
             <a href="#planes" class="boton boton-principal">Ver planes <span class="flecha" aria-hidden="true">→</span></a>
             <a href="acceso.html" class="boton boton-borde">Crear cuenta</a>
           </div>
           <p class="nota-ficticia aparecer" style="--i:4">Amara es un personaje ficticio, con una mujer real detrás. Las condiciones del servicio están detalladas más abajo.</p>
           <ul class="hechos aparecer" style="--i:5">
-            <li>Solo por mensajes de texto</li>
+            <li>Todo por WhatsApp, solo texto</li>
             <li>Atención seis días por semana</li>
             <li>Sin respuestas automáticas</li>
           </ul>
         </div>
 
         <div class="chat-envoltura aparecer" style="--i:3">
-          <figure class="portada-foto" aria-hidden="true">
+          <figure class="portada-foto" aria-hidden="true" data-paralaje="-.12">
             <img src="img/cafe-rojo.jpg" alt="" width="720" height="900">
           </figure>
-          <div class="chat-demo" aria-label="Ejemplo de conversación">
+          <div class="chat-demo" aria-label="Ejemplo de conversación" data-inclinar>
             <div class="chat-cabecera">
               <div class="avatar-mini" aria-hidden="true"></div>
               <div>
@@ -90,28 +93,39 @@
     <div class="cinta" aria-label="Lo que ofrece EntreNos">
       <div class="cinta-pista">
         <ul>
-          <li>Solo texto</li>
+          <li>Todo por WhatsApp</li>
           <li>Sin juicios</li>
           <li>Total discreción</li>
-          <li>Respuestas de una persona real</li>
-          <li>Historial guardado</li>
+          <li>Una mujer real del otro lado</li>
+          <li>Solo texto</li>
           <li>Sin renovación automática</li>
         </ul>
         <ul aria-hidden="true">
-          <li>Solo texto</li>
+          <li>Todo por WhatsApp</li>
           <li>Sin juicios</li>
           <li>Total discreción</li>
-          <li>Respuestas de una persona real</li>
-          <li>Historial guardado</li>
+          <li>Una mujer real del otro lado</li>
+          <li>Solo texto</li>
           <li>Sin renovación automática</li>
         </ul>
       </div>
     </div>
 
-    <section id="perfil" class="seccion">
+    <section id="perfil" class="seccion perfil">
+      <span class="perfil-agua" aria-hidden="true" data-paralaje-x=".18">Amara</span>
       <div class="contenedor perfil-grilla">
         <div class="perfil-foto revelar desde-izq">
-          <img src="img/amara.jpg" alt="Mujer de pelo castaño oscuro, de espaldas, al atardecer" width="750" height="900" loading="lazy">
+          <div class="perfil-marco">
+            <img src="img/amara.jpg" alt="Mujer de pelo castaño oscuro, de espaldas, al atardecer" width="750" height="900" loading="lazy" data-paralaje=".08">
+          </div>
+          <svg class="perfil-sello" viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="sello-ruta" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+            <circle cx="60" cy="60" r="59" fill="#d81f2a"/>
+            <g class="sello-giro"><text><textPath href="#sello-ruta" textLength="286">solo texto · por WhatsApp · entre nos ·</textPath></text></g>
+            <path d="M60 78C47 69 42 61 42 54.5 42 48.5 46.5 44 52 44c3.5 0 6.4 1.9 8 5 1.6-3.100 4.500-5 8-5 5.500 0 10 4.500 10 10.500C78 61 73 69 60 78z" fill="#fff"/>
+          </svg>
+          <p class="perfil-globo" aria-hidden="true">¿Cómo estuvo tu día?</p>
+          <p class="perfil-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20.500l1.400-4.900A8 8 0 1 1 21 12z"/></svg>Te responde por WhatsApp</p>
           <p class="foto-nota">Fotografía ilustrativa</p>
         </div>
 
@@ -119,6 +133,11 @@
           <p class="etiqueta revelar">Conoce a Amara</p>
           <h2 class="revelar" style="--d:.08s">Curiosa, cálida y <em>buena para escuchar</em></h2>
           <p class="revelar" style="--d:.16s">Amara es el personaje con el que vas a conversar. Le encantan las series y las películas clásicas, la música en vinilo y las charlas largas sobre cualquier cosa. Recuerda lo que le cuentas, te pregunta cómo te fue y te responde con tiempo y atención, nunca con mensajes automáticos.</p>
+          <dl class="perfil-ficha revelar" style="--d:.2s">
+            <div><dt>Conversa por</dt><dd>WhatsApp</dd></div>
+            <div><dt>Responde</dt><dd>Lunes a sábado</dd></div>
+            <div><dt>Formato</dt><dd>Solo texto</dd></div>
+          </dl>
           <ul class="rasgos">
             <li class="revelar zoom" style="--d:.2s">Buena conversación</li>
             <li class="revelar zoom" style="--d:.28s">Sentido del humor</li>
@@ -136,15 +155,15 @@
       <div class="contenedor gustos">
         <p class="etiqueta gustos-titulo revelar">Lo que le gusta a Amara</p>
         <figure class="gusto revelar" style="--d:0s">
-          <img src="img/cine.jpg" alt="Proyector de cine antiguo encendido en una sala oscura" width="900" height="700" loading="lazy">
+          <img src="img/cine.jpg" data-paralaje=".06" alt="Proyector de cine antiguo encendido en una sala oscura" width="900" height="700" loading="lazy">
           <figcaption><span>01</span>Series y películas clásicas</figcaption>
         </figure>
         <figure class="gusto revelar" style="--d:.12s">
-          <img src="img/cafe-charla.jpg" alt="Taza de café con leche sobre una mesa de madera" width="700" height="700" loading="lazy">
+          <img src="img/cafe-charla.jpg" data-paralaje=".06" alt="Taza de café con leche sobre una mesa de madera" width="700" height="700" loading="lazy">
           <figcaption><span>02</span>Charlas largas con café</figcaption>
         </figure>
         <figure class="gusto revelar" style="--d:.24s">
-          <img src="img/vinilo.jpg" alt="Aguja de un tocadiscos sobre un disco de vinilo" width="900" height="1100" loading="lazy">
+          <img src="img/vinilo.jpg" data-paralaje=".06" alt="Aguja de un tocadiscos sobre un disco de vinilo" width="900" height="1100" loading="lazy">
           <figcaption><span>03</span>Música en vinilo</figcaption>
         </figure>
       </div>
@@ -157,7 +176,7 @@
             <p class="etiqueta revelar">Cómo funciona</p>
             <h2 class="revelar" style="--d:.08s">Tres pasos y <em>empiezas a conversar</em></h2>
           </div>
-          <p class="revelar" style="--d:.16s">Pagas una vez, sin cobros automáticos. Todo pasa en una conversación privada, desde tu cuenta.</p>
+          <p class="revelar" style="--d:.16s">Pagas una vez, sin cobros automáticos. La conversación es por WhatsApp, en tu propio teléfono.</p>
         </div>
 
         <ol class="camino">
@@ -179,7 +198,7 @@
             </div>
             <span class="tramo-numero">2</span>
             <h3>Elige tu plan</h3>
-            <p>Semanal o mensual. Una vez confirmado el pago, activamos tu suscripción.</p>
+            <p>Semanal o mensual, por WhatsApp. Una vez confirmado el pago, activamos tu suscripción.</p>
           </li>
           <li class="tramo revelar" style="--d:.3s">
             <div class="vineta vineta-chat" aria-hidden="true">
@@ -189,7 +208,7 @@
             </div>
             <span class="tramo-numero">3</span>
             <h3>Escríbele a Amara</h3>
-            <p>Desde tu cuenta, en una conversación privada que solo ves tú. Tu historial queda guardado.</p>
+            <p>Por WhatsApp, en una conversación privada entre los dos. Queda en tu teléfono, como cualquier otro chat.</p>
           </li>
         </ol>
       </div>
@@ -200,21 +219,21 @@
         <div class="planes-intro">
           <p class="etiqueta revelar">Planes</p>
           <h2 class="revelar" style="--d:.08s">Elige cuánto tiempo <em>quieres conversar</em></h2>
-          <p class="revelar" style="--d:.16s">Mensajes ilimitados dentro del horario de atención. Pagas una vez y no hay renovación automática.</p>
-          <p class="planes-nota revelar" style="--d:.24s">Precios en guaraníes. La suscripción se activa manualmente al confirmar el pago. Al vencer, puedes seguir leyendo tu historial, pero no enviar mensajes hasta renovar.</p>
+          <p class="revelar" style="--d:.16s">Mensajes ilimitados por WhatsApp dentro del horario de atención. Pagas una vez y no hay renovación automática.</p>
+          <p class="planes-nota revelar" style="--d:.24s">Precios en guaraníes. La suscripción se activa manualmente al confirmar el pago. Al vencer, Amara deja de responder hasta que renueves; la conversación queda en tu WhatsApp.</p>
         </div>
 
-        <div class="planes revelar" style="--d:.1s">
+        <div class="planes revelar" style="--d:.1s" data-inclinar>
           <article class="plan">
             <p class="plan-cinta">Para probar</p>
             <h3>Semanal</h3>
             <p class="plan-duracion">7 días de acceso</p>
-            <p class="precio"><span>G.</span><b>70.000</b></p>
+            <p class="precio"><span>G.</span><b data-contar="70000">70.000</b></p>
             <p class="plan-dia">G. 10.000 por día</p>
             <ul>
-              <li>Chat privado por texto</li>
+              <li>Chat privado por WhatsApp</li>
               <li>Mensajes ilimitados</li>
-              <li>Historial guardado</li>
+              <li>Solo texto, sin llamadas</li>
             </ul>
             <a href="#" class="boton boton-borde boton-ancho" data-plan="Semanal (7 días, G. 70.000)">Contratar plan semanal</a>
           </article>
@@ -223,12 +242,12 @@
             <p class="plan-cinta">El más elegido</p>
             <h3>Mensual</h3>
             <p class="plan-duracion">30 días de acceso</p>
-            <p class="precio"><span>G.</span><b>220.000</b></p>
+            <p class="precio"><span>G.</span><b data-contar="220000">220.000</b></p>
             <p class="plan-dia">Unos G. 7.300 por día</p>
             <ul>
-              <li>Chat privado por texto</li>
+              <li>Chat privado por WhatsApp</li>
               <li>Mensajes ilimitados</li>
-              <li>Historial guardado</li>
+              <li>Solo texto, sin llamadas</li>
               <li>Ahorras más de un 25 %</li>
             </ul>
             <a href="#" class="boton boton-blanco boton-ancho" data-plan="Mensual (30 días, G. 220.000)">Contratar plan mensual <span class="flecha" aria-hidden="true">→</span></a>
@@ -242,7 +261,7 @@
         <div class="horarios-intro">
           <p class="etiqueta revelar">Horarios de atención</p>
           <h2 class="revelar" style="--d:.08s">Cuándo <em>responde</em> Amara</h2>
-          <p class="revelar" style="--d:.16s">Puedes escribir a cualquier hora; tus mensajes quedan guardados. Las respuestas llegan dentro de estos horarios, normalmente en pocos minutos.</p>
+          <p class="revelar" style="--d:.16s">Puedes escribir por WhatsApp a cualquier hora; tu mensaje queda esperando. Las respuestas llegan dentro de estos horarios, normalmente en pocos minutos.</p>
           <p class="estado-ahora" id="estado-ahora" hidden><span class="punto-vivo"></span><span id="estado-texto"></span></p>
           <p class="horarios-nota revelar" style="--d:.24s">Horarios en hora de Paraguay. Los feriados son días de descanso.</p>
         </div>
@@ -274,7 +293,7 @@
         <div class="condiciones-intro">
           <p class="etiqueta revelar">Condiciones del servicio</p>
           <h2 class="revelar" style="--d:.08s">Lo que incluye <em>y lo que no</em></h2>
-          <p class="revelar" style="--d:.16s">Preferimos que lo sepas antes de contratar: esto es una conversación por texto, y nada más que eso.</p>
+          <p class="revelar" style="--d:.16s">Preferimos que lo sepas antes de contratar: esto es una conversación por WhatsApp, solo con texto, y nada más que eso.</p>
           <p class="revelar" style="--d:.24s"><a href="condiciones.html" class="enlace">Leer términos completos y política de privacidad</a></p>
         </div>
 
@@ -282,9 +301,9 @@
           <div class="condicion si revelar">
             <h3>Incluye</h3>
             <ul>
-              <li>Conversación privada exclusivamente por mensajes de texto</li>
-              <li>Respuestas escritas por una persona, no por un robot</li>
-              <li>Historial de tu conversación disponible en tu cuenta</li>
+              <li>Conversación privada por WhatsApp, solo con mensajes de texto</li>
+              <li>Respuestas escritas por una mujer real, no por un robot</li>
+              <li>Una cuenta en el sitio para ver tu plan y su vencimiento</li>
               <li>Confidencialidad: nadie más ve tus mensajes</li>
             </ul>
           </div>
@@ -317,21 +336,25 @@
             <summary>¿Amara es una persona real?</summary>
             <p>Amara es un personaje ficticio, pero detrás hay una mujer real que escribe cada respuesta. El nombre, la foto y la historia del personaje son inventados.</p>
           </details>
+          <details class="revelar" style="--d:.03s">
+            <summary>¿Dónde converso con Amara?</summary>
+            <p>Por WhatsApp. Todos los mensajes van y vienen por ahí, solo con texto. La cuenta en este sitio sirve para ver tu plan, su estado y la fecha de vencimiento.</p>
+          </details>
           <details class="revelar" style="--d:.06s">
             <summary>¿Cómo pago y cuándo se activa mi plan?</summary>
-            <p>Al contratar, te escribimos con los datos de pago. Apenas lo confirmamos activamos tu suscripción y ves en tu perfil el plan, su estado y la fecha de vencimiento.</p>
+            <p>Al contratar, te pasamos los datos de pago por WhatsApp. Apenas lo confirmamos activamos tu suscripción y ves en tu perfil el plan, su estado y la fecha de vencimiento.</p>
           </details>
           <details class="revelar" style="--d:.12s">
             <summary>¿Qué pasa cuando vence mi plan?</summary>
-            <p>Tu historial sigue guardado y puedes leerlo, pero el envío de mensajes se pausa hasta que renueves. No hay cobros automáticos.</p>
+            <p>Amara deja de responder hasta que renueves. La conversación queda en tu WhatsApp y no hay cobros automáticos.</p>
           </details>
           <details class="revelar" style="--d:.18s">
             <summary>¿Quién puede ver mis mensajes?</summary>
-            <p>Solo tú y la persona que interpreta a Amara. No compartimos tus conversaciones ni tus datos con terceros.</p>
+            <p>Solo tú y la mujer que interpreta a Amara. No compartimos tus conversaciones ni tus datos con terceros.</p>
           </details>
           <details class="revelar" style="--d:.24s">
             <summary>¿Puedo pedir que borren mi conversación?</summary>
-            <p>Sí. Escríbenos y eliminamos tu historial y tu cuenta. Los detalles están en la política de privacidad.</p>
+            <p>Sí. Escríbenos y eliminamos tu cuenta y nuestra copia de la conversación. En tu teléfono la puedes borrar tú desde WhatsApp. Los detalles están en la política de privacidad.</p>
           </details>
         </div>
       </div>
@@ -340,10 +363,11 @@
     <section class="seccion cierre-seccion">
       <div class="contenedor">
         <div class="cierre revelar">
+          <div class="corazones" aria-hidden="true"></div>
           <img class="cierre-foto" src="img/luces.jpg" alt="" width="1600" height="800" loading="lazy" aria-hidden="true">
           <div class="cierre-texto">
             <h2>Amara te está esperando <em>del otro lado</em></h2>
-            <p>Crea tu cuenta, elige un plan y empieza tu primera conversación.</p>
+            <p>Crea tu cuenta, elige un plan y empieza tu primera conversación por WhatsApp.</p>
           </div>
           <div class="cierre-acciones">
             <a href="#planes" class="boton boton-blanco">Contratar un plan <span class="flecha" aria-hidden="true">→</span></a>
@@ -359,7 +383,7 @@
       <div>
         <p class="pie-marca"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z" fill="#d81f2a"/><path d="M32 17a6.5 6.5 0 0 0-3.4 12L26.5 41h11l-2.1-12A6.5 6.5 0 0 0 32 17z" fill="#fff"/></svg>EntreNos</p>
         <p class="pie-lema">Lo que hablamos queda en secreto.</p>
-        <p>Compañía virtual por mensajes de texto. Servicio exclusivo para mayores de 18 años. Amara es un personaje ficticio.</p>
+        <p>Compañía virtual por WhatsApp, solo con texto. Servicio exclusivo para mayores de 18 años. Amara es un personaje ficticio.</p>
       </div>
       <div>
         <p class="pie-titulo">Información</p>

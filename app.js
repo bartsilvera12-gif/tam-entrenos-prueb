@@ -49,12 +49,29 @@ const encabezado = document.querySelector(".encabezado");
 const botonFlotante = document.querySelector(".boton-flotante");
 let desplazamientoPendiente = false;
 
+// Elementos que se desplazan a otra velocidad que la página
+const paralajes = reducido ? [] : [...document.querySelectorAll("[data-paralaje], [data-paralaje-x]")];
+function moverParalaje() {
+  const alto = window.innerHeight;
+  paralajes.forEach(el => {
+    const r = el.parentElement.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > alto + 200) return;
+    const distancia = r.top + r.height / 2 - alto / 2;
+    if (el.dataset.paralajeX) {
+      el.style.setProperty("--parx", (distancia * Number(el.dataset.paralajeX)).toFixed(1) + "px");
+    } else {
+      el.style.setProperty("--par", (distancia * Number(el.dataset.paralaje)).toFixed(1) + "px");
+    }
+  });
+}
+
 function alDesplazar() {
   const y = window.scrollY;
   const maximo = document.documentElement.scrollHeight - window.innerHeight;
   if (progreso) progreso.style.transform = `scaleX(${maximo > 0 ? Math.min(y / maximo, 1) : 0})`;
   if (encabezado) encabezado.classList.toggle("con-sombra", y > 10);
   if (botonFlotante) botonFlotante.classList.toggle("visible", y > 700);
+  moverParalaje();
   desplazamientoPendiente = false;
 }
 window.addEventListener("scroll", () => {
@@ -195,6 +212,71 @@ if (chat && !reducido) {
     }
   }
   reproducir();
+}
+
+// Título de la portada: las palabras entran una por una
+const tituloPortada = document.querySelector(".portada h1");
+if (tituloPortada && !reducido) {
+  let orden = 0;
+  let ultima = null;
+  const envolver = nodo => {
+    [...nodo.childNodes].forEach(hijo => {
+      if (hijo.nodeType === 3) {
+        const trozos = document.createDocumentFragment();
+        hijo.textContent.split(/(\s+)/).forEach(parte => {
+          if (!parte) return;
+          if (/^\s+$/.test(parte)) { trozos.append(" "); return; }
+          // La puntuación suelta se pega a la palabra anterior para que no salte de línea
+          if (/^[.,;:!?]+$/.test(parte) && ultima) { ultima.textContent += parte; return; }
+          ultima = document.createElement("span");
+          ultima.className = "palabra";
+          ultima.style.setProperty("--p", orden++);
+          ultima.textContent = parte;
+          trozos.append(ultima);
+        });
+        hijo.replaceWith(trozos);
+      } else if (hijo.nodeType === 1 && hijo.tagName !== "BR") {
+        envolver(hijo);
+      }
+    });
+  };
+  envolver(tituloPortada);
+  tituloPortada.classList.add("por-palabras");
+}
+
+// Corazones que suben en la portada y en el cierre
+if (!reducido) {
+  document.querySelectorAll(".corazones").forEach(caja => {
+    for (let i = 0; i < 9; i++) {
+      const corazon = document.createElement("span");
+      corazon.style.cssText =
+        `--x:${(Math.random() * 100).toFixed(1)}%;` +
+        `--t:${(8 + Math.random() * 8).toFixed(1)}s;` +
+        `--r:${(-Math.random() * 14).toFixed(1)}s;` +
+        `--e:${(0.5 + Math.random()).toFixed(2)}`;
+      caja.appendChild(corazon);
+    }
+  });
+}
+
+// Luz suave que acompaña al cursor por toda la página
+const luzCursor = document.querySelector(".luz-cursor");
+if (luzCursor && puntero && !reducido) {
+  let x = window.innerWidth / 2, y = window.innerHeight / 3;
+  let destinoX = x, destinoY = y, siguiendo = false;
+  const seguir = () => {
+    x += (destinoX - x) * 0.12;
+    y += (destinoY - y) * 0.12;
+    luzCursor.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    if (Math.abs(destinoX - x) + Math.abs(destinoY - y) > 0.5) requestAnimationFrame(seguir);
+    else siguiendo = false;
+  };
+  window.addEventListener("pointermove", e => {
+    destinoX = e.clientX;
+    destinoY = e.clientY;
+    luzCursor.classList.add("activa");
+    if (!siguiendo) { siguiendo = true; requestAnimationFrame(seguir); }
+  }, { passive: true });
 }
 
 // Luz que sigue al mouse en la portada

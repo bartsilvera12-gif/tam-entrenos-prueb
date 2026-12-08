@@ -161,6 +161,14 @@
     };
     document.getElementById("motivo-semanal").textContent = vigente ? "Renovar con el plan semanal" : "Quiero el plan semanal";
     document.getElementById("motivo-mensual").textContent = vigente ? "Renovar con el plan mensual" : "Quiero el plan mensual";
+    // Con el plan activo aparece el acceso directo para escribirle a Amara
+    const amara = document.getElementById("cuenta-amara");
+    if (amara) {
+      amara.hidden = !vigente;
+      amara.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(`Hola, Amara. Soy ${correo} y ya tengo mi plan activo.`)}`;
+      amara.target = "_blank";
+      amara.rel = "noopener";
+    }
     vistaCuenta.querySelectorAll("[data-motivo]").forEach(enlace => {
       enlace.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensajes[enlace.dataset.motivo])}`;
       enlace.target = "_blank";
