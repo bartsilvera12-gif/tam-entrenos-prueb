@@ -102,7 +102,7 @@
     if (problema) return mostrarMensaje(problema);
     if (!cliente) {
       return mostrarMensaje(
-        "El ingreso todavía no está habilitado. Mientras tanto, puedes contratar tu plan por WhatsApp o por correo."
+        "El ingreso todavía no está habilitado. Mientras tanto, puedes contratar tu plan por WhatsApp."
       );
     }
 
