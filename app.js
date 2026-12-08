@@ -225,8 +225,7 @@ if (chat && !reducido) {
 }
 
 // Título de la portada: las palabras entran una por una
-const tituloPortada = document.querySelector(".portada h1");
-if (tituloPortada && !reducido) {
+if (!reducido) document.querySelectorAll(".portada h1, [data-palabras]").forEach(tituloPortada => {
   let orden = 0;
   let ultima = null;
   const envolver = nodo => {
@@ -252,7 +251,7 @@ if (tituloPortada && !reducido) {
   };
   envolver(tituloPortada);
   tituloPortada.classList.add("por-palabras");
-}
+});
 
 // Corazones que suben en la portada y en el cierre
 if (!reducido) {
@@ -297,7 +296,7 @@ if (luzCursor && !reducido) {
 
 // Corazones que saltan al tocar la portada o el cierre
 if (!reducido) {
-  document.querySelectorAll(".portada, .cierre").forEach(zona => {
+  document.querySelectorAll(".portada, .cierre, .acceso-lado").forEach(zona => {
     zona.addEventListener("pointerdown", e => {
       if (e.target.closest("a, button")) return;
       const r = zona.getBoundingClientRect();
@@ -374,8 +373,7 @@ if (camino) {
 }
 
 // Luz que sigue al mouse en la portada
-const portada = document.querySelector(".portada");
-if (portada && !reducido) {
+if (!reducido) document.querySelectorAll(".portada, .acceso-lado").forEach(portada => {
   const iluminar = e => {
     const r = portada.getBoundingClientRect();
     portada.style.setProperty("--mx", (e.clientX - r.left) + "px");
@@ -383,7 +381,7 @@ if (portada && !reducido) {
   };
   portada.addEventListener("pointermove", iluminar);
   portada.addEventListener("pointerdown", iluminar);
-}
+});
 
 // Tarjetas de planes que se inclinan
 if (puntero && !reducido) {

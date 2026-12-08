@@ -2909,3 +2909,70 @@ h1 em, h2 em {
   .gusto:nth-of-type(1) figcaption { top: 1.1rem; bottom: auto; }
   .gusto:nth-of-type(1)::after { background: linear-gradient(180deg, rgba(46, 8, 12, .7), transparent 55%); }
 }
+
+/* =====================================================================
+   Página de acceso: mismas animaciones que la portada
+   ===================================================================== */
+.js [data-palabras].por-palabras { opacity: 1; transform: none; animation: none; }
+.js .acceso-contenido h1 em { background-size: 0 100%; animation: resaltar 1.1s var(--curva) 1.1s forwards; }
+.acceso-contenido h1 .palabra { animation-delay: calc(var(--p) * .075s + .35s); }
+.acceso-cita .palabra { animation-delay: calc(var(--p) * .07s + .5s); }
+
+/* Panel de la foto: acercamiento lento, luz que sigue al puntero y corazones */
+.acceso-lado { --mx: 50%; --my: 70%; }
+.acceso-lado img { animation: acercar 26s ease-in-out infinite alternate; }
+.acceso-lado::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(520px circle at var(--mx) var(--my), rgba(255, 150, 110, .28), transparent 62%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.acceso-lado .corazones { z-index: -1; }
+.acceso-lado .corazones span,
+.acceso-lado .chispa { background: #fff; }
+
+/* Pestañas con indicador que se desliza */
+.pestanas { position: relative; }
+.pestanas button[aria-selected="true"] { border-bottom-color: transparent; }
+.pestanas::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 50%;
+  height: 2px;
+  background: var(--rojo);
+  transition: translate .45s var(--curva);
+}
+.pestanas:has(button:nth-child(2)[aria-selected="true"])::after { translate: 100% 0; }
+
+/* Campos: la etiqueta acompaña al foco */
+.campo > span, .campo-fecha legend { transition: color .25s, translate .35s var(--curva); }
+.campo:focus-within > span,
+.campo-fecha:focus-within legend { color: var(--rojo); translate: 4px 0; }
+.campo input, .fecha-selectores select { transition: border-color .2s, box-shadow .25s, translate .25s var(--curva); }
+.campo input:focus-visible, .fecha-selectores select:focus-visible { translate: 0 -1px; }
+
+/* Aviso de error que se sacude; confirmación que entra suave */
+.form-mensaje { animation: sacudir .45s var(--curva); }
+.form-mensaje.ok { animation: emerger .5s var(--curva); }
+@keyframes sacudir {
+  20% { translate: -7px 0; }
+  45% { translate: 6px 0; }
+  70% { translate: -3px 0; }
+  100% { translate: 0 0; }
+}
+
+/* Cuenta: los datos y las opciones entran en cadena */
+.contacto-opciones li { animation: emerger .7s var(--curva) both; }
+.contacto-opciones li:nth-child(1) { animation-delay: .55s; }
+.contacto-opciones li:nth-child(2) { animation-delay: .67s; }
+.contacto-opciones li:nth-child(3) { animation-delay: .79s; }
+.cuenta-datos dd { animation: emerger .7s var(--curva) .45s both; }
+
+/* Pasos de "todavía no tienes un plan" */
+.js .acceso-pasos li.revelar { translate: -24px 0; }
+.js .acceso-pasos li.revelar.visible { translate: 0 0; }

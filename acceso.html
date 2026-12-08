@@ -13,43 +13,45 @@
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="pagina-acceso">
+  <div class="ambiente" aria-hidden="true"><span></span><span></span><span></span><i class="luz-cursor"></i></div>
 
   <div class="acceso-pagina">
     <aside class="acceso-lado">
       <img src="img/maquina.jpg" alt="Máquina de escribir antigua" width="800" height="1100">
-      <a href="index.html" class="marca marca-clara" aria-label="EntreNos, inicio">
+      <div class="corazones" aria-hidden="true"></div>
+      <a href="index.html" class="marca marca-clara aparecer" style="--i:0" aria-label="EntreNos, inicio">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z" fill="#fff"/><path d="M32 17a6.5 6.5 0 0 0-3.4 12L26.5 41h11l-2.1-12A6.5 6.5 0 0 0 32 17z" fill="#8c1019"/></svg>
         <span class="marca-texto">EntreNos<small>lo que hablamos queda en secreto</small></span>
       </a>
-      <p class="acceso-cita">Cada respuesta la escribe una persona, con tiempo y atención.</p>
+      <p class="acceso-cita" data-palabras>Cada respuesta la escribe una mujer real, con tiempo y atención.</p>
     </aside>
 
     <div class="acceso-panel">
-      <div class="acceso-barra">
+      <div class="acceso-barra aparecer" style="--i:0">
         <a href="index.html" class="boton boton-texto">← Volver al inicio</a>
       </div>
 
       <main class="acceso-contenido">
-        <p class="etiqueta">Área de clientes</p>
-        <h1 id="acceso-titulo">Entra a <em>tu espacio privado</em></h1>
+        <p class="etiqueta aparecer" style="--i:1">Área de clientes</p>
+        <h1 id="acceso-titulo" data-palabras>Entra a <em>tu espacio privado</em></h1>
 
         <div id="vista-formulario">
-          <div class="pestanas" role="tablist" aria-label="Tipo de acceso">
+          <div class="pestanas aparecer" style="--i:4" role="tablist" aria-label="Tipo de acceso">
             <button type="button" role="tab" aria-selected="true" data-modo="entrar">Iniciar sesión</button>
             <button type="button" role="tab" aria-selected="false" data-modo="crear">Crear cuenta</button>
           </div>
 
           <form id="form-acceso" class="formulario" novalidate>
-            <label class="campo">
+            <label class="campo aparecer" style="--i:5">
               <span>Correo</span>
               <input type="email" name="correo" autocomplete="email" inputmode="email" required>
             </label>
-            <label class="campo">
+            <label class="campo aparecer" style="--i:6">
               <span>Contraseña</span>
               <input type="password" name="clave" autocomplete="current-password" minlength="8" required>
               <small id="ayuda-clave" hidden>Mínimo 8 caracteres.</small>
             </label>
-            <fieldset class="campo campo-fecha" id="campo-nacimiento" hidden>
+            <fieldset class="campo campo-fecha aparecer" style="--i:0" id="campo-nacimiento" hidden>
               <legend>Fecha de nacimiento</legend>
               <div class="fecha-selectores">
                 <select name="dia" aria-label="Día" autocomplete="bday-day"><option value="">Día</option></select>
@@ -57,18 +59,18 @@
                 <select name="anio" aria-label="Año" autocomplete="bday-year"><option value="">Año</option></select>
               </div>
             </fieldset>
-            <label class="casilla" id="casilla-edad" hidden>
+            <label class="casilla aparecer" style="--i:1" id="casilla-edad" hidden>
               <input type="checkbox" name="edad">
               <span>Confirmo que soy mayor de 18 años y acepto las <a href="condiciones.html" class="enlace">condiciones del servicio</a>.</span>
             </label>
             <p class="form-mensaje" id="form-mensaje" role="alert" hidden></p>
-            <button type="submit" class="boton boton-principal boton-ancho" id="form-boton">Iniciar sesión</button>
+            <button type="submit" class="boton boton-principal boton-ancho aparecer" style="--i:7" id="form-boton">Iniciar sesión</button>
           </form>
         </div>
 
         <div id="vista-cuenta" hidden>
-          <p>Sesión iniciada como <strong id="cuenta-correo"></strong>.</p>
-          <dl class="cuenta-datos">
+          <p class="aparecer" style="--i:0">Sesión iniciada como <strong id="cuenta-correo"></strong>.</p>
+          <dl class="cuenta-datos aparecer" style="--i:1">
             <div><dt>Plan</dt><dd id="cuenta-plan">—</dd></div>
             <div><dt>Estado</dt><dd id="cuenta-estado">—</dd></div>
             <div><dt>Vence</dt><dd id="cuenta-vence">—</dd></div>
@@ -76,7 +78,7 @@
           <p class="acceso-nota">La conversación con Amara es por WhatsApp. Con tu plan activo, le escribes desde aquí.</p>
           <a href="#" class="boton boton-principal" id="cuenta-amara" hidden>Escribirle a Amara por WhatsApp <span class="flecha" aria-hidden="true">→</span></a>
 
-          <section class="cuenta-contacto" aria-labelledby="contacto-titulo">
+          <section class="cuenta-contacto aparecer" style="--i:3" aria-labelledby="contacto-titulo">
             <h2 id="contacto-titulo">Escríbenos por WhatsApp</h2>
             <p>Elige el motivo y el chat se abre con el mensaje ya escrito.</p>
             <ul class="contacto-opciones">
@@ -88,12 +90,12 @@
           <button type="button" class="boton boton-borde" id="cuenta-salir">Cerrar sesión</button>
         </div>
 
-        <section class="acceso-sinplan" id="sinplan" aria-labelledby="sinplan-titulo">
+        <section class="acceso-sinplan revelar" id="sinplan" aria-labelledby="sinplan-titulo">
           <h2 id="sinplan-titulo">¿Todavía no tienes un plan?</h2>
           <ol class="acceso-pasos">
-            <li>Nos escribes por WhatsApp.</li>
-            <li>Te enviamos los datos de pago.</li>
-            <li>Confirmamos el pago y activamos tu acceso.</li>
+            <li class="revelar" style="--d:.15s">Nos escribes por WhatsApp.</li>
+            <li class="revelar" style="--d:.27s">Te enviamos los datos de pago.</li>
+            <li class="revelar" style="--d:.39s">Confirmamos el pago y activamos tu acceso.</li>
           </ol>
           <div class="acceso-acciones">
             <a href="#" class="boton boton-borde" data-plan="">Contratar por WhatsApp <span class="flecha" aria-hidden="true">→</span></a>

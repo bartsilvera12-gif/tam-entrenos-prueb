@@ -57,6 +57,10 @@
     mensaje.textContent = texto;
     mensaje.className = "form-mensaje " + (tipo || "error");
     mensaje.hidden = !texto;
+    // Reinicia la animación para que el aviso se note aunque ya estuviera visible
+    mensaje.style.animation = "none";
+    void mensaje.offsetWidth;
+    mensaje.style.animation = "";
   }
 
   function cambiarModo(nuevo) {
