@@ -45,18 +45,18 @@
 
       <div class="contenedor portada-grilla">
         <div class="portada-texto">
-          <h1 class="aparecer" style="--i:1">Alguien con quien conversar, <em>cuando lo necesitas</em>.</h1>
+          <h1 class="aparecer" style="--i:1">Alguien con quien conversar,<br><em>cuando lo necesitas</em>.</h1>
           <p class="bajada aparecer" style="--i:2">Una conversación privada por mensajes, con calma y sin juicios. Cuéntale a Amara cómo fue tu día, comparte lo que te preocupa o simplemente charla un rato.</p>
           <div class="portada-acciones aparecer" style="--i:3">
             <a href="#planes" class="boton boton-principal">Ver planes <span class="flecha" aria-hidden="true">→</span></a>
             <a href="acceso.html" class="boton boton-borde">Crear cuenta</a>
           </div>
           <p class="nota-ficticia aparecer" style="--i:4">Amara es un personaje ficticio. Las condiciones del servicio están detalladas más abajo.</p>
-          <div class="cifras aparecer" style="--i:5">
-            <div><strong>100 %</strong><span>por mensajes de texto</span></div>
-            <div><strong>6</strong><span>días de atención por semana</span></div>
-            <div><strong>0</strong><span>respuestas automáticas</span></div>
-          </div>
+          <ul class="hechos aparecer" style="--i:5">
+            <li>Solo por mensajes de texto</li>
+            <li>Atención seis días por semana</li>
+            <li>Sin respuestas automáticas</li>
+          </ul>
         </div>
 
         <div class="chat-envoltura aparecer" style="--i:3">
@@ -112,6 +112,7 @@
       <div class="contenedor perfil-grilla">
         <div class="perfil-foto revelar desde-izq">
           <img src="img/amara.jpg" alt="Mujer de pelo castaño oscuro, de espaldas, al atardecer" width="750" height="900" loading="lazy">
+          <p class="foto-nota">Fotografía ilustrativa</p>
         </div>
 
         <div class="perfil-texto">
@@ -337,14 +338,18 @@
       </div>
     </section>
 
-    <section class="seccion cierre">
-      <img class="cierre-foto" src="img/luces.jpg" alt="" width="1600" height="800" loading="lazy" aria-hidden="true">
-      <div class="contenedor angosto centro">
-        <h2 class="revelar">Amara te está esperando <em>del otro lado</em></h2>
-        <p class="revelar" style="--d:.1s">Crea tu cuenta, elige un plan y empieza tu primera conversación.</p>
-        <div class="portada-acciones centrar revelar" style="--d:.2s">
-          <a href="#planes" class="boton boton-blanco">Contratar un plan <span class="flecha" aria-hidden="true">→</span></a>
-          <a href="acceso.html" class="boton boton-borde-claro">Iniciar sesión</a>
+    <section class="seccion cierre-seccion">
+      <div class="contenedor">
+        <div class="cierre revelar">
+          <img class="cierre-foto" src="img/luces.jpg" alt="" width="1600" height="800" loading="lazy" aria-hidden="true">
+          <div class="cierre-texto">
+            <h2>Amara te está esperando <em>del otro lado</em></h2>
+            <p>Crea tu cuenta, elige un plan y empieza tu primera conversación.</p>
+          </div>
+          <div class="cierre-acciones">
+            <a href="#planes" class="boton boton-blanco">Contratar un plan <span class="flecha" aria-hidden="true">→</span></a>
+            <a href="acceso.html" class="boton boton-borde-claro">Iniciar sesión</a>
+          </div>
         </div>
       </div>
     </section>
@@ -379,6 +384,7 @@
 
   <div class="edad" id="edad" hidden>
     <div class="edad-caja" role="dialog" aria-modal="true" aria-labelledby="edad-titulo">
+      <svg class="edad-logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z" fill="#d81f2a"/><path d="M32 17a6.5 6.5 0 0 0-3.4 12L26.5 41h11l-2.1-12A6.5 6.5 0 0 0 32 17z" fill="#fff"/></svg>
       <p class="etiqueta">Solo mayores de edad</p>
       <h2 id="edad-titulo">¿Tienes 18 años o más?</h2>
       <p>Este servicio está dirigido exclusivamente a personas adultas.</p>
