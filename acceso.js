@@ -18,6 +18,7 @@
   const boton = document.getElementById("form-boton");
   const casillaEdad = document.getElementById("casilla-edad");
   const ayudaClave = document.getElementById("ayuda-clave");
+  const campoNacimiento = document.getElementById("campo-nacimiento");
   const titulo = document.getElementById("acceso-titulo");
   let modo = "entrar";
 
@@ -25,6 +26,32 @@
     entrar: { boton: "Iniciar sesión", clave: "current-password" },
     crear: { boton: "Crear cuenta", clave: "new-password" }
   };
+
+  // Opciones de la fecha de nacimiento. Los años empiezan en quien cumple 18 este año.
+  const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+  const opcion = (valor, texto) => new Option(texto, valor);
+  for (let d = 1; d <= 31; d++) formulario.dia.add(opcion(d, d));
+  meses.forEach((nombre, i) => formulario.mes.add(opcion(i + 1, nombre)));
+  const anioActual = new Date().getFullYear();
+  for (let a = anioActual - 18; a >= anioActual - 100; a--) formulario.anio.add(opcion(a, a));
+
+  // Devuelve { fecha: "AAAA-MM-DD" } o { error: "..." }
+  function leerNacimiento() {
+    const dia = Number(formulario.dia.value);
+    const mes = Number(formulario.mes.value);
+    const anio = Number(formulario.anio.value);
+    if (!dia || !mes || !anio) return { error: "Elige tu fecha de nacimiento completa." };
+    const fecha = new Date(anio, mes - 1, dia);
+    if (fecha.getMonth() !== mes - 1 || fecha.getDate() !== dia) {
+      return { error: "Esa fecha no existe. Revisa el día y el mes." };
+    }
+    const hoy = new Date();
+    let edad = hoy.getFullYear() - anio;
+    if (hoy.getMonth() < mes - 1 || (hoy.getMonth() === mes - 1 && hoy.getDate() < dia)) edad--;
+    if (edad < 18) return { error: "Debes ser mayor de 18 años para crear una cuenta." };
+    const dos = n => String(n).padStart(2, "0");
+    return { fecha: `${anio}-${dos(mes)}-${dos(dia)}` };
+  }
 
   function mostrarMensaje(texto, tipo) {
     mensaje.textContent = texto;
@@ -38,6 +65,7 @@
     boton.textContent = textos[modo].boton;
     formulario.clave.autocomplete = textos[modo].clave;
     casillaEdad.hidden = modo !== "crear";
+    campoNacimiento.hidden = modo !== "crear";
     ayudaClave.hidden = modo !== "crear";
     mostrarMensaje("");
   }
@@ -58,8 +86,12 @@
     const clave = formulario.clave.value;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return "Escribe un correo válido.";
     if (clave.length < 8) return "La contraseña debe tener al menos 8 caracteres.";
-    if (modo === "crear" && !formulario.edad.checked) {
-      return "Para crear tu cuenta debes confirmar que eres mayor de 18 años.";
+    if (modo === "crear") {
+      const nacimiento = leerNacimiento();
+      if (nacimiento.error) return nacimiento.error;
+      if (!formulario.edad.checked) {
+        return "Para crear tu cuenta debes confirmar que eres mayor de 18 años.";
+      }
     }
     return "";
   }
@@ -85,7 +117,7 @@
         const { data, error } = await cliente.auth.signUp({
           email: correo,
           password: clave,
-          options: { data: { mayor_de_edad: true } }
+          options: { data: { mayor_de_edad: true, fecha_nacimiento: leerNacimiento().fecha } }
         });
         if (error) throw error;
         if (!data.session) {
@@ -124,9 +156,14 @@
     document.getElementById("cuenta-correo").textContent = usuario.email;
 
     // Crea el perfil la primera vez. Si ya existe, la base lo rechaza y se ignora.
-    const mayor = usuario.user_metadata && usuario.user_metadata.mayor_de_edad === true;
-    if (mayor) {
-      await cliente.from("perfiles").insert({ id: usuario.id, correo: usuario.email, mayor_de_edad: true });
+    const datos = usuario.user_metadata || {};
+    if (datos.mayor_de_edad === true && datos.fecha_nacimiento) {
+      await cliente.from("perfiles").insert({
+        id: usuario.id,
+        correo: usuario.email,
+        mayor_de_edad: true,
+        fecha_nacimiento: datos.fecha_nacimiento
+      });
     }
 
     const { data } = await cliente

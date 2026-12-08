@@ -49,6 +49,14 @@
               <input type="password" name="clave" autocomplete="current-password" minlength="8" required>
               <small id="ayuda-clave" hidden>Mínimo 8 caracteres.</small>
             </label>
+            <fieldset class="campo campo-fecha" id="campo-nacimiento" hidden>
+              <legend>Fecha de nacimiento</legend>
+              <div class="fecha-selectores">
+                <select name="dia" aria-label="Día" autocomplete="bday-day"><option value="">Día</option></select>
+                <select name="mes" aria-label="Mes" autocomplete="bday-month"><option value="">Mes</option></select>
+                <select name="anio" aria-label="Año" autocomplete="bday-year"><option value="">Año</option></select>
+              </div>
+            </fieldset>
             <label class="casilla" id="casilla-edad" hidden>
               <input type="checkbox" name="edad">
               <span>Confirmo que soy mayor de 18 años y acepto las <a href="condiciones.html" class="enlace">condiciones del servicio</a>.</span>

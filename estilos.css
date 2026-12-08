@@ -2306,3 +2306,40 @@ h1 { text-wrap: wrap; }
   .cuenta-datos { grid-template-columns: 1fr; }
   .cuenta-datos div + div { border-top: 1px solid var(--linea); }
 }
+
+/* Fecha de nacimiento */
+.campo-fecha {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.campo-fecha[hidden] { display: none; }
+.campo-fecha legend { padding: 0; margin-bottom: .4rem; }
+.fecha-selectores {
+  display: grid;
+  grid-template-columns: .8fr 1.5fr 1fr;
+  gap: .6rem;
+}
+.fecha-selectores select {
+  width: 100%;
+  min-width: 0;
+  padding: .85rem 2.2rem .85rem 1rem;
+  border: 1px solid var(--rosado-2);
+  border-radius: 12px;
+  background: var(--blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236a5e58' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .9rem center / 11px;
+  font: 400 1rem var(--cuerpo);
+  color: var(--texto);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color .2s, box-shadow .2s;
+}
+.fecha-selectores select:hover { border-color: #cdb9aa; }
+.fecha-selectores select:focus-visible {
+  outline: none;
+  border-color: var(--rojo);
+  box-shadow: 0 0 0 3px rgba(216, 31, 42, .15);
+}
+.fecha-selectores select:invalid,
+.fecha-selectores select.vacio { color: var(--texto-suave); }
