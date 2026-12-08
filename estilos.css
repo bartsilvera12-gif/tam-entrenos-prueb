@@ -631,22 +631,6 @@ a { color: inherit; }
   animation: pestanear 5s infinite;
 }
 
-.sello {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  background: var(--blanco);
-  color: var(--rojo);
-  font-size: .78rem;
-  font-weight: 700;
-  padding: .4rem .85rem;
-  border-radius: 999px;
-  box-shadow: var(--sombra-suave);
-}
 
 
 .rasgos {
@@ -1908,7 +1892,6 @@ p { text-wrap: pretty; }
 /* Otros detalles */
 .edad-caja { border-top: 0; border-radius: 20px; }
 .legal-indice a { border-radius: 10px; }
-.sello { border-radius: 10px; }
 .estado-ahora { border-radius: 12px; box-shadow: none; }
 
 @media (max-width: 900px) {
@@ -1936,4 +1919,9 @@ p { text-wrap: pretty; }
   border-radius: 28px;
   box-shadow: var(--sombra);
   filter: saturate(.9) contrast(1.03);
+}
+
+/* Avatar del chat con la foto de Amara */
+.avatar-mini {
+  background: url("img/amara.jpg") 0% 45% / 125% no-repeat;
 }
