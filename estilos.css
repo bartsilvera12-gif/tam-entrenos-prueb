@@ -893,54 +893,6 @@ details p { color: var(--texto-suave); padding-bottom: 1.1rem; margin: 0; }
   font-weight: 600;
 }
 
-/* ===== Página de acceso ===== */
-.pagina-acceso {
-  position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow-x: hidden;
-}
-.acceso {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  display: grid;
-  place-items: center;
-  padding: 3rem 1.25rem;
-}
-.acceso-caja {
-  background: var(--blanco);
-  border-radius: 28px;
-  border-top: 5px solid var(--rojo);
-  padding: 2.8rem 2.2rem;
-  max-width: 520px;
-  text-align: center;
-  box-shadow: var(--sombra);
-  animation: emerger .7s cubic-bezier(.2, .9, .3, 1.2) both;
-}
-.acceso-caja h1 { font-size: clamp(1.7rem, 4vw, 2.2rem); }
-.acceso-caja > p { color: var(--texto-suave); }
-.acceso-icono {
-  width: 76px;
-  height: 76px;
-  margin-bottom: 1rem;
-  animation: levitar 4s ease-in-out infinite;
-}
-.acceso-icono circle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: punto 1.2s infinite;
-}
-.acceso-icono circle:nth-of-type(2) { animation-delay: .2s; }
-.acceso-icono circle:nth-of-type(3) { animation-delay: .4s; }
-.acceso-acciones {
-  display: flex;
-  flex-direction: column;
-  gap: .7rem;
-  margin: 1.8rem 0 1.4rem;
-}
-.acceso-nota { font-size: .85rem; margin: 0; color: var(--texto-suave); }
 
 /* ===== Página legal ===== */
 .legal { max-width: 760px; }
@@ -1197,7 +1149,6 @@ p { text-wrap: pretty; }
 .portada-foto img,
 .gusto img,
 .horarios-foto img,
-.acceso-foto img,
 .legal-portada {
   filter: saturate(.92) contrast(1.03);
 }
@@ -1296,51 +1247,6 @@ p { text-wrap: pretty; }
   pointer-events: none;
 }
 
-/* Acceso: tarjeta partida con foto */
-.acceso-caja {
-  display: grid;
-  grid-template-columns: .85fr 1fr;
-  max-width: 940px;
-  padding: 0;
-  overflow: hidden;
-  text-align: left;
-  border-top: 0;
-}
-.acceso-foto {
-  position: relative;
-  margin: 0;
-  min-height: 240px;
-}
-.acceso-foto img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.acceso-foto::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(180deg, rgba(46, 8, 12, .15) 10%, rgba(46, 8, 12, .9)),
-    linear-gradient(160deg, rgba(216, 31, 42, .35), transparent 60%);
-}
-.acceso-foto figcaption {
-  position: absolute;
-  left: 1.6rem;
-  right: 1.6rem;
-  bottom: 1.5rem;
-  z-index: 1;
-  color: var(--blanco);
-  font-family: var(--titulos);
-  font-style: italic;
-  font-size: 1.3rem;
-  line-height: 1.25;
-}
-.acceso-contenido { padding: 2.8rem 2.5rem; }
-.acceso-contenido > p { color: var(--texto-suave); }
-.acceso-contenido .acceso-icono { width: 60px; height: 60px; display: block; }
 
 /* Legal: imagen de cabecera */
 .legal-portada {
@@ -1364,9 +1270,6 @@ p { text-wrap: pretty; }
   .seccion { padding: 4.5rem 0 5rem; }
   .cierre { padding: 5.5rem 0; }
   .gusto figcaption { font-size: 1.1rem; left: 1rem; right: 1rem; }
-  .acceso-caja { grid-template-columns: 1fr; }
-  .acceso-foto { min-height: 210px; }
-  .acceso-contenido { padding: 2.2rem 1.5rem; }
 }
 
 /* ===== Paleta cálida y tono editorial ===== */
@@ -2167,4 +2070,121 @@ h1 { text-wrap: wrap; }
   .cierre { padding: 2.6rem 1.5rem; border-radius: 22px; }
   .cierre-acciones .boton { flex: 1 1 100%; }
   .hechos { flex-direction: column; gap: .6rem; }
+}
+
+/* ===== Página de acceso: foto a un lado, contenido al otro ===== */
+.acceso-pagina {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  min-height: 100dvh;
+}
+.acceso-lado {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.2rem 2.8rem 3rem;
+  color: var(--blanco);
+}
+.acceso-lado img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.85) contrast(1.05);
+}
+.acceso-lado::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(46, 8, 12, .7), rgba(46, 8, 12, .2) 38%, rgba(46, 8, 12, .92)),
+    rgba(140, 16, 25, .35);
+}
+.marca-clara { color: var(--blanco); }
+.marca-clara .marca-texto small { color: rgba(255, 255, 255, .78); }
+.acceso-cita {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--titulos);
+  font-style: italic;
+  font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+  line-height: 1.18;
+}
+
+.acceso-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem clamp(1.5rem, 5vw, 4.5rem) 3rem;
+}
+.acceso-barra { display: flex; justify-content: flex-end; }
+.acceso-contenido {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  padding-block: 2rem;
+}
+.acceso-contenido h1 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+.acceso-contenido > p:not(.etiqueta) { color: var(--texto-suave); }
+.acceso-contenido > .acceso-subtitulo {
+  margin: 1.4rem 0 .9rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+.acceso-pasos {
+  list-style: none;
+  counter-reset: paso;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--linea);
+}
+.acceso-pasos li {
+  counter-increment: paso;
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  padding: .95rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+.acceso-pasos li::before {
+  content: counter(paso);
+  flex-shrink: 0;
+  width: 1.1rem;
+  font-family: var(--titulos);
+  font-style: italic;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--rojo);
+}
+.acceso-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin: 2rem 0 1.5rem;
+}
+.acceso-acciones .boton { flex: 1 1 210px; }
+.acceso-nota { font-size: .85rem; margin: 0; }
+
+@media (max-width: 900px) {
+  .acceso-pagina { grid-template-columns: 1fr; }
+  .acceso-lado {
+    position: relative;
+    height: auto;
+    min-height: 250px;
+    padding: 1.4rem 1.5rem 1.7rem;
+    gap: 3rem;
+  }
+  .acceso-cita { font-size: 1.45rem; max-width: 20ch; }
+  .acceso-contenido { justify-content: flex-start; padding-block: 1.5rem 1rem; }
 }

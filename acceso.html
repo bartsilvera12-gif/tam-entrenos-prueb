@@ -14,42 +14,41 @@
 </head>
 <body class="pagina-acceso">
 
-  <header class="encabezado">
-    <div class="contenedor encabezado-fila">
-      <a href="index.html" class="marca" aria-label="EntreNos, inicio">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z" fill="#d81f2a"/><path d="M32 17a6.5 6.5 0 0 0-3.4 12L26.5 41h11l-2.1-12A6.5 6.5 0 0 0 32 17z" fill="#fff"/></svg>
+  <div class="acceso-pagina">
+    <aside class="acceso-lado">
+      <img src="img/maquina.jpg" alt="Máquina de escribir antigua" width="800" height="1100">
+      <a href="index.html" class="marca marca-clara" aria-label="EntreNos, inicio">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 57C12 43 4 31 4 20.5 4 11.5 11 5 19.5 5c5.5 0 10 3 12.5 8 2.5-5 7-8 12.5-8C53 5 60 11.5 60 20.5 60 31 52 43 32 57z" fill="#fff"/><path d="M32 17a6.5 6.5 0 0 0-3.4 12L26.5 41h11l-2.1-12A6.5 6.5 0 0 0 32 17z" fill="#8c1019"/></svg>
         <span class="marca-texto">EntreNos<small>lo que hablamos queda en secreto</small></span>
       </a>
-      <a href="index.html" class="boton boton-texto">← Volver al inicio</a>
-    </div>
-  </header>
+      <p class="acceso-cita">Cada respuesta la escribe una persona, con tiempo y atención.</p>
+    </aside>
 
-  <main class="acceso">
-    <div class="acceso-caja">
-      <figure class="acceso-foto">
-        <img src="img/maquina.jpg" alt="Máquina de escribir antigua" width="800" height="1100">
-        <figcaption>Cada respuesta la escribe una persona, con tiempo y atención.</figcaption>
-      </figure>
-      <div class="acceso-contenido">
-      <svg class="acceso-icono" viewBox="0 0 64 64" aria-hidden="true">
-        <rect x="8" y="12" width="48" height="36" rx="10" fill="#ffe1e4"/>
-        <path d="M18 48l-4 10 14-10" fill="#ffe1e4"/>
-        <circle cx="22" cy="30" r="3.5" fill="#d81f2a"/>
-        <circle cx="32" cy="30" r="3.5" fill="#d81f2a"/>
-        <circle cx="42" cy="30" r="3.5" fill="#d81f2a"/>
-      </svg>
-      <p class="etiqueta">Área de clientes</p>
-      <h1>Estamos preparando <em>tu espacio privado</em></h1>
-      <p>Muy pronto podrás crear tu cuenta, iniciar sesión, ver tu plan y su vencimiento, y conversar con Amara desde aquí mismo.</p>
-      <p>Mientras tanto, puedes contratar tu plan escribiéndonos. Te enviamos los datos de pago y, una vez confirmado, activamos tu acceso.</p>
-      <div class="acceso-acciones">
-        <a href="#" class="boton boton-principal boton-ancho" data-plan="">Contratar por WhatsApp <span class="flecha" aria-hidden="true">→</span></a>
-        <a href="mailto:hola@entrenos.com?subject=Quiero%20contratar%20un%20plan" class="boton boton-borde boton-ancho">Escribir por correo</a>
+    <div class="acceso-panel">
+      <div class="acceso-barra">
+        <a href="index.html" class="boton boton-texto">← Volver al inicio</a>
       </div>
-      <p class="acceso-nota">Servicio exclusivo para mayores de 18 años. Amara es un personaje ficticio. <a href="condiciones.html" class="enlace">Ver condiciones</a></p>
-      </div>
+
+      <main class="acceso-contenido">
+        <p class="etiqueta">Área de clientes</p>
+        <h1>Estamos preparando <em>tu espacio privado</em></h1>
+        <p>Muy pronto podrás crear tu cuenta, iniciar sesión, ver tu plan y su vencimiento, y conversar con Amara desde aquí mismo.</p>
+
+        <p class="acceso-subtitulo">Mientras tanto, puedes contratar así:</p>
+        <ol class="acceso-pasos">
+          <li>Nos escribes por WhatsApp o por correo.</li>
+          <li>Te enviamos los datos de pago.</li>
+          <li>Confirmamos el pago y activamos tu acceso.</li>
+        </ol>
+
+        <div class="acceso-acciones">
+          <a href="#" class="boton boton-principal" data-plan="">Contratar por WhatsApp <span class="flecha" aria-hidden="true">→</span></a>
+          <a href="mailto:hola@entrenos.com?subject=Quiero%20contratar%20un%20plan" class="boton boton-borde">Escribir por correo</a>
+        </div>
+        <p class="acceso-nota">Servicio exclusivo para mayores de 18 años. Amara es un personaje ficticio. <a href="condiciones.html" class="enlace">Ver condiciones</a></p>
+      </main>
     </div>
-  </main>
+  </div>
 
   <script src="app.js"></script>
 </body>
