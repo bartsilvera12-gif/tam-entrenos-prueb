@@ -13,7 +13,8 @@
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-
+  <div class="progreso" aria-hidden="true"></div>
+  <div class="ambiente" aria-hidden="true"><span></span><span></span><span></span><i class="luz-cursor"></i></div>
 
   <header class="encabezado">
     <div class="contenedor encabezado-fila">
@@ -26,13 +27,13 @@
   </header>
 
   <main class="seccion">
-    <article class="contenedor legal legal-entrada">
-      <img class="legal-portada" src="img/libro-ancho.jpg" alt="Libro abierto" width="1400" height="480">
-      <p class="etiqueta">Información legal</p>
-      <h1>Términos, privacidad y <em>conservación de conversaciones</em></h1>
-      <p class="legal-fecha">Última actualización: borrador para revisión legal.</p>
+    <article class="contenedor legal">
+      <div class="legal-foto aparecer" style="--i:0"><img class="legal-portada" src="img/libro-ancho.jpg" alt="Libro abierto" width="1400" height="480" data-paralaje=".1"></div>
+      <p class="etiqueta aparecer" style="--i:1">Información legal</p>
+      <h1 data-palabras>Términos, privacidad y <em>conservación de conversaciones</em></h1>
+      <p class="legal-fecha aparecer" style="--i:7">Última actualización: borrador para revisión legal.</p>
 
-      <div class="legal-cuerpo">
+      <div class="legal-cuerpo aparecer" style="--i:8">
       <nav class="legal-indice" aria-label="Índice">
         <a href="#terminos">Términos y condiciones</a>
         <a href="#privacidad">Política de privacidad</a>
@@ -42,36 +43,36 @@
       <div class="legal-texto">
 
       <section id="terminos">
-        <h2>Términos y condiciones</h2>
-        <h3>1. Naturaleza del servicio</h3>
-        <p>EntreNos ofrece un servicio de compañía virtual por mensajes de texto a través de WhatsApp. "Amara" es un personaje ficticio: su nombre, imagen e historia son inventados. Detrás del personaje hay una mujer real que escribe personalmente cada respuesta; no hay respuestas automáticas. El servicio no constituye terapia, asesoramiento profesional ni una relación personal fuera de esa conversación.</p>
-        <h3>2. Mayoría de edad</h3>
-        <p>El servicio es exclusivo para personas mayores de 18 años. Al registrarte declaras cumplir este requisito. Podemos cancelar cualquier cuenta si tenemos indicios de que pertenece a una persona menor de edad.</p>
-        <h3>3. Alcance</h3>
-        <p>La comunicación es exclusivamente por mensajes de texto en WhatsApp. No se ofrecen llamadas, audios, videollamadas, envío de imágenes, encuentros presenciales ni contenido sexual explícito. No se intercambian otros datos de contacto personales fuera del número de WhatsApp del servicio.</p>
-        <h3>4. Planes y pagos</h3>
-        <p>El plan semanal tiene una vigencia de 7 días y un precio de G. 70.000; el plan mensual tiene una vigencia de 30 días y un precio de G. 220.000. La vigencia se cuenta desde la activación, que se realiza tras confirmar el pago. No hay renovación automática. Al vencer el plan, las respuestas se pausan hasta la renovación.</p>
-        <h3>5. Horarios</h3>
-        <p>Las respuestas se envían dentro del horario de atención publicado. Los mensajes recibidos fuera de ese horario se responden en el siguiente turno.</p>
-        <h3>6. Uso adecuado</h3>
-        <p>No está permitido enviar contenido ilegal, amenazas, acoso, ni intentar obtener datos personales de la mujer que interpreta al personaje. El incumplimiento puede implicar la suspensión de la cuenta sin reembolso.</p>
-        <h3>7. Bienestar</h3>
-        <p>Si atraviesas una situación de crisis o riesgo, comunícate con los servicios de emergencia o una línea de ayuda de tu país. Este servicio no reemplaza la atención profesional.</p>
+        <h2 class="revelar">Términos y condiciones</h2>
+        <h3 class="revelar">1. Naturaleza del servicio</h3>
+        <p class="revelar">EntreNos ofrece un servicio de compañía virtual por mensajes de texto a través de WhatsApp. "Amara" es un personaje ficticio: su nombre, imagen e historia son inventados. Detrás del personaje hay una mujer real que escribe personalmente cada respuesta; no hay respuestas automáticas. El servicio no constituye terapia, asesoramiento profesional ni una relación personal fuera de esa conversación.</p>
+        <h3 class="revelar">2. Mayoría de edad</h3>
+        <p class="revelar">El servicio es exclusivo para personas mayores de 18 años. Al registrarte declaras cumplir este requisito. Podemos cancelar cualquier cuenta si tenemos indicios de que pertenece a una persona menor de edad.</p>
+        <h3 class="revelar">3. Alcance</h3>
+        <p class="revelar">La comunicación es exclusivamente por mensajes de texto en WhatsApp. No se ofrecen llamadas, audios, videollamadas, envío de imágenes, encuentros presenciales ni contenido sexual explícito. No se intercambian otros datos de contacto personales fuera del número de WhatsApp del servicio.</p>
+        <h3 class="revelar">4. Planes y pagos</h3>
+        <p class="revelar">El plan semanal tiene una vigencia de 7 días y un precio de G. 70.000; el plan mensual tiene una vigencia de 30 días y un precio de G. 220.000. La vigencia se cuenta desde la activación, que se realiza tras confirmar el pago. No hay renovación automática. Al vencer el plan, las respuestas se pausan hasta la renovación.</p>
+        <h3 class="revelar">5. Horarios</h3>
+        <p class="revelar">Las respuestas se envían dentro del horario de atención publicado. Los mensajes recibidos fuera de ese horario se responden en el siguiente turno.</p>
+        <h3 class="revelar">6. Uso adecuado</h3>
+        <p class="revelar">No está permitido enviar contenido ilegal, amenazas, acoso, ni intentar obtener datos personales de la mujer que interpreta al personaje. El incumplimiento puede implicar la suspensión de la cuenta sin reembolso.</p>
+        <h3 class="revelar">7. Bienestar</h3>
+        <p class="revelar">Si atraviesas una situación de crisis o riesgo, comunícate con los servicios de emergencia o una línea de ayuda de tu país. Este servicio no reemplaza la atención profesional.</p>
       </section>
 
       <section id="privacidad">
-        <h2>Política de privacidad</h2>
-        <p>Recopilamos tu correo electrónico, tu contraseña (guardada de forma cifrada), tu fecha de nacimiento, tu número de WhatsApp y los datos de tus pagos (fecha, plan y monto). La conversación ocurre en WhatsApp y queda sujeta también a las condiciones de esa aplicación. Usamos esta información solo para prestar el servicio, gestionar tu suscripción y responder tus mensajes.</p>
-        <p>Tu conversación solo es visible para ti y para la mujer que interpreta a Amara. No vendemos ni compartimos tus datos con terceros, salvo con los proveedores técnicos necesarios para operar la plataforma o cuando la ley lo exija.</p>
-        <p>Puedes solicitar acceso, corrección o eliminación de tus datos escribiendo a <a href="mailto:hola@entrenos.com" class="enlace">hola@entrenos.com</a>.</p>
+        <h2 class="revelar">Política de privacidad</h2>
+        <p class="revelar">Recopilamos tu correo electrónico, tu contraseña (guardada de forma cifrada), tu fecha de nacimiento, tu número de WhatsApp y los datos de tus pagos (fecha, plan y monto). La conversación ocurre en WhatsApp y queda sujeta también a las condiciones de esa aplicación. Usamos esta información solo para prestar el servicio, gestionar tu suscripción y responder tus mensajes.</p>
+        <p class="revelar">Tu conversación solo es visible para ti y para la mujer que interpreta a Amara. No vendemos ni compartimos tus datos con terceros, salvo con los proveedores técnicos necesarios para operar la plataforma o cuando la ley lo exija.</p>
+        <p class="revelar">Puedes solicitar acceso, corrección o eliminación de tus datos escribiendo a <a href="mailto:hola@entrenos.com" class="enlace">hola@entrenos.com</a>.</p>
       </section>
 
       <section id="conservacion">
-        <h2>Conservación de conversaciones</h2>
-        <p>La conversación queda en WhatsApp: en tu teléfono y en el del servicio. Conservamos nuestra copia mientras tu cuenta esté activa y hasta 12 meses después del vencimiento de tu última suscripción; pasado ese plazo la eliminamos de forma definitiva. Puedes pedir la eliminación anticipada en cualquier momento, y en tu teléfono puedes borrarla cuando quieras.</p>
+        <h2 class="revelar">Conservación de conversaciones</h2>
+        <p class="revelar">La conversación queda en WhatsApp: en tu teléfono y en el del servicio. Conservamos nuestra copia mientras tu cuenta esté activa y hasta 12 meses después del vencimiento de tu última suscripción; pasado ese plazo la eliminamos de forma definitiva. Puedes pedir la eliminación anticipada en cualquier momento, y en tu teléfono puedes borrarla cuando quieras.</p>
       </section>
 
-      <p class="legal-aviso">Este texto es un modelo orientativo y debe ser revisado por un profesional según la legislación del país donde opera el servicio.</p>
+      <p class="legal-aviso revelar">Este texto es un modelo orientativo y debe ser revisado por un profesional según la legislación del país donde opera el servicio.</p>
       </div>
       </div>
     </article>

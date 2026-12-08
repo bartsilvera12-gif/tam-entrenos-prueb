@@ -2976,3 +2976,88 @@ h1 em, h2 em {
 /* Pasos de "todavía no tienes un plan" */
 .js .acceso-pasos li.revelar { translate: -24px 0; }
 .js .acceso-pasos li.revelar.visible { translate: 0 0; }
+
+/* =====================================================================
+   Página de condiciones: mismas animaciones que el resto del sitio
+   ===================================================================== */
+.legal-foto {
+  overflow: hidden;
+  border-radius: 24px;
+  margin-bottom: 2.2rem;
+  box-shadow: var(--sombra-suave);
+}
+.legal-foto .legal-portada {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: translate3d(0, var(--par, 0px), 0) scale(1.18);
+  animation: acercar 24s ease-in-out infinite alternate;
+}
+.js .legal h1 em { background-size: 0 100%; animation: resaltar 1.1s var(--curva) 1.2s forwards; }
+.legal h1 .palabra { animation-delay: calc(var(--p) * .07s + .3s); }
+
+/* El texto entra con un desplazamiento corto para que la lectura no se demore */
+.js .legal-texto .revelar { translate: 0 22px; }
+.js .legal-texto .revelar.visible { translate: 0 0; }
+.legal-texto h2 { position: relative; }
+.legal-texto h2::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin-top: .7rem;
+  border-radius: 3px;
+  background: var(--rojo);
+  transform-origin: left;
+  transition: scale .9s var(--curva) .3s;
+}
+.js .legal-texto h2.revelar:not(.visible)::after { scale: 0 1; }
+.legal-texto h3 { transition: opacity .9s var(--curva), translate .9s var(--curva), color .3s; }
+
+/* Índice: marca la sección que se está leyendo */
+.legal-indice a { transition: color .3s, border-color .3s, padding-left .4s var(--curva); }
+.legal-indice a.activo,
+.legal-indice a.activo:hover {
+  border-left-color: var(--rojo);
+  color: var(--rojo);
+  font-weight: 600;
+  padding-left: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  /* En celular el índice queda pegado arriba y se desliza de lado */
+  .legal-indice {
+    position: sticky;
+    top: 62px;
+    z-index: 5;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: .4rem;
+    margin-inline: -1.25rem;
+    padding: .6rem 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: rgba(251, 247, 242, .97);
+    box-shadow: 0 10px 18px -14px rgba(60, 30, 20, .35);
+  }
+  .legal-indice::-webkit-scrollbar { display: none; }
+  .legal-indice a,
+  .legal-indice a:hover {
+    flex: 0 0 auto;
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    padding: .5rem .95rem;
+    font-size: .9rem;
+    white-space: nowrap;
+  }
+  .legal-indice a.activo,
+  .legal-indice a.activo:hover {
+    padding-left: .95rem;
+    border-color: var(--rojo);
+    background: var(--rojo);
+    color: var(--blanco);
+  }
+  .legal-texto section { scroll-margin-top: 130px; }
+}
+.legal-texto section { scroll-margin-top: 100px; }
+@media (max-width: 900px) { .legal-texto section { scroll-margin-top: 130px; } }

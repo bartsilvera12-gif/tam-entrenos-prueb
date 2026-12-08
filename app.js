@@ -93,7 +93,7 @@ window.addEventListener("scroll", () => {
 alDesplazar();
 
 // Menú: resalta la sección visible
-const enlacesMenu = document.querySelectorAll('.menu > a[href^="#"]');
+const enlacesMenu = document.querySelectorAll('.menu > a[href^="#"], .legal-indice a[href^="#"]');
 if (enlacesMenu.length && conObservador) {
   const mapa = new Map();
   enlacesMenu.forEach(a => {
