@@ -31,25 +31,65 @@
 
       <main class="acceso-contenido">
         <p class="etiqueta">Área de clientes</p>
-        <h1>Estamos preparando <em>tu espacio privado</em></h1>
-        <p>Muy pronto podrás crear tu cuenta, iniciar sesión, ver tu plan y su vencimiento, y conversar con Amara desde aquí mismo.</p>
+        <h1 id="acceso-titulo">Entra a <em>tu espacio privado</em></h1>
 
-        <p class="acceso-subtitulo">Mientras tanto, puedes contratar así:</p>
-        <ol class="acceso-pasos">
-          <li>Nos escribes por WhatsApp o por correo.</li>
-          <li>Te enviamos los datos de pago.</li>
-          <li>Confirmamos el pago y activamos tu acceso.</li>
-        </ol>
+        <div id="vista-formulario">
+          <div class="pestanas" role="tablist" aria-label="Tipo de acceso">
+            <button type="button" role="tab" aria-selected="true" data-modo="entrar">Iniciar sesión</button>
+            <button type="button" role="tab" aria-selected="false" data-modo="crear">Crear cuenta</button>
+          </div>
 
-        <div class="acceso-acciones">
-          <a href="#" class="boton boton-principal" data-plan="">Contratar por WhatsApp <span class="flecha" aria-hidden="true">→</span></a>
-          <a href="mailto:hola@entrenos.com?subject=Quiero%20contratar%20un%20plan" class="boton boton-borde">Escribir por correo</a>
+          <form id="form-acceso" class="formulario" novalidate>
+            <label class="campo">
+              <span>Correo</span>
+              <input type="email" name="correo" autocomplete="email" inputmode="email" required>
+            </label>
+            <label class="campo">
+              <span>Contraseña</span>
+              <input type="password" name="clave" autocomplete="current-password" minlength="8" required>
+              <small id="ayuda-clave" hidden>Mínimo 8 caracteres.</small>
+            </label>
+            <label class="casilla" id="casilla-edad" hidden>
+              <input type="checkbox" name="edad">
+              <span>Confirmo que soy mayor de 18 años y acepto las <a href="condiciones.html" class="enlace">condiciones del servicio</a>.</span>
+            </label>
+            <p class="form-mensaje" id="form-mensaje" role="alert" hidden></p>
+            <button type="submit" class="boton boton-principal boton-ancho" id="form-boton">Iniciar sesión</button>
+          </form>
         </div>
+
+        <div id="vista-cuenta" hidden>
+          <p>Sesión iniciada como <strong id="cuenta-correo"></strong>.</p>
+          <dl class="cuenta-datos">
+            <div><dt>Plan</dt><dd id="cuenta-plan">—</dd></div>
+            <div><dt>Estado</dt><dd id="cuenta-estado">—</dd></div>
+            <div><dt>Vence</dt><dd id="cuenta-vence">—</dd></div>
+          </dl>
+          <p class="acceso-nota">La conversación con Amara se abrirá aquí cuando el chat esté listo.</p>
+          <button type="button" class="boton boton-borde" id="cuenta-salir">Cerrar sesión</button>
+        </div>
+
+        <section class="acceso-sinplan" aria-labelledby="sinplan-titulo">
+          <h2 id="sinplan-titulo">¿Todavía no tienes un plan?</h2>
+          <ol class="acceso-pasos">
+            <li>Nos escribes por WhatsApp o por correo.</li>
+            <li>Te enviamos los datos de pago.</li>
+            <li>Confirmamos el pago y activamos tu acceso.</li>
+          </ol>
+          <div class="acceso-acciones">
+            <a href="#" class="boton boton-borde" data-plan="">Contratar por WhatsApp <span class="flecha" aria-hidden="true">→</span></a>
+            <a href="mailto:hola@entrenos.com?subject=Quiero%20contratar%20un%20plan" class="boton boton-texto">Escribir por correo</a>
+          </div>
+        </section>
+
         <p class="acceso-nota">Servicio exclusivo para mayores de 18 años. Amara es un personaje ficticio. <a href="condiciones.html" class="enlace">Ver condiciones</a></p>
       </main>
     </div>
   </div>
 
   <script src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="acceso.js"></script>
 </body>
 </html>

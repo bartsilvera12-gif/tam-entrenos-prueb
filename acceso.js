@@ -1,0 +1,167 @@
+// Inicio de sesión y registro del área de clientes.
+(function () {
+  const config = window.ENTRENOS_CONFIG || {};
+  const habilitado = Boolean(config.supabaseUrl && config.supabaseAnonKey && window.supabase);
+  const cliente = habilitado
+    ? window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey, {
+        db: { schema: config.schema || "entrenos" }
+      })
+    : null;
+
+  const vistaFormulario = document.getElementById("vista-formulario");
+  const vistaCuenta = document.getElementById("vista-cuenta");
+  const formulario = document.getElementById("form-acceso");
+  if (!formulario) return;
+
+  const pestanas = document.querySelectorAll("[data-modo]");
+  const mensaje = document.getElementById("form-mensaje");
+  const boton = document.getElementById("form-boton");
+  const casillaEdad = document.getElementById("casilla-edad");
+  const ayudaClave = document.getElementById("ayuda-clave");
+  const titulo = document.getElementById("acceso-titulo");
+  let modo = "entrar";
+
+  const textos = {
+    entrar: { boton: "Iniciar sesión", clave: "current-password" },
+    crear: { boton: "Crear cuenta", clave: "new-password" }
+  };
+
+  function mostrarMensaje(texto, tipo) {
+    mensaje.textContent = texto;
+    mensaje.className = "form-mensaje " + (tipo || "error");
+    mensaje.hidden = !texto;
+  }
+
+  function cambiarModo(nuevo) {
+    modo = nuevo;
+    pestanas.forEach(p => p.setAttribute("aria-selected", String(p.dataset.modo === modo)));
+    boton.textContent = textos[modo].boton;
+    formulario.clave.autocomplete = textos[modo].clave;
+    casillaEdad.hidden = modo !== "crear";
+    ayudaClave.hidden = modo !== "crear";
+    mostrarMensaje("");
+  }
+  pestanas.forEach(p => p.addEventListener("click", () => cambiarModo(p.dataset.modo)));
+
+  function traducirError(error) {
+    const texto = (error && error.message) || "";
+    if (/invalid login credentials/i.test(texto)) return "Correo o contraseña incorrectos.";
+    if (/already registered|already exists/i.test(texto)) return "Ya existe una cuenta con ese correo. Inicia sesión.";
+    if (/email not confirmed/i.test(texto)) return "Falta confirmar tu correo. Revisa tu bandeja de entrada.";
+    if (/password/i.test(texto)) return "La contraseña debe tener al menos 8 caracteres.";
+    if (/rate limit|too many/i.test(texto)) return "Demasiados intentos. Espera unos minutos y vuelve a probar.";
+    return "No pudimos completar la operación. Vuelve a intentarlo.";
+  }
+
+  function validar() {
+    const correo = formulario.correo.value.trim();
+    const clave = formulario.clave.value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return "Escribe un correo válido.";
+    if (clave.length < 8) return "La contraseña debe tener al menos 8 caracteres.";
+    if (modo === "crear" && !formulario.edad.checked) {
+      return "Para crear tu cuenta debes confirmar que eres mayor de 18 años.";
+    }
+    return "";
+  }
+
+  formulario.addEventListener("submit", async evento => {
+    evento.preventDefault();
+    const problema = validar();
+    if (problema) return mostrarMensaje(problema);
+    if (!cliente) {
+      return mostrarMensaje(
+        "El ingreso todavía no está habilitado. Mientras tanto, puedes contratar tu plan por WhatsApp o por correo."
+      );
+    }
+
+    const correo = formulario.correo.value.trim();
+    const clave = formulario.clave.value;
+    boton.disabled = true;
+    boton.textContent = "Un momento…";
+    mostrarMensaje("");
+
+    try {
+      if (modo === "crear") {
+        const { data, error } = await cliente.auth.signUp({
+          email: correo,
+          password: clave,
+          options: { data: { mayor_de_edad: true } }
+        });
+        if (error) throw error;
+        if (!data.session) {
+          mostrarMensaje("Te enviamos un correo para confirmar tu cuenta. Ábrelo y luego inicia sesión.", "ok");
+          cambiarModoSilencioso("entrar");
+        }
+      } else {
+        const { error } = await cliente.auth.signInWithPassword({ email: correo, password: clave });
+        if (error) throw error;
+      }
+    } catch (error) {
+      mostrarMensaje(traducirError(error));
+    } finally {
+      boton.disabled = false;
+      boton.textContent = textos[modo].boton;
+    }
+  });
+
+  // Cambia de pestaña sin borrar el mensaje que se acaba de mostrar
+  function cambiarModoSilencioso(nuevo) {
+    const texto = mensaje.textContent;
+    const clase = mensaje.className;
+    cambiarModo(nuevo);
+    mensaje.textContent = texto;
+    mensaje.className = clase;
+    mensaje.hidden = !texto;
+  }
+
+  const fecha = valor =>
+    valor ? new Date(valor).toLocaleDateString("es-PY", { day: "numeric", month: "long", year: "numeric" }) : "—";
+
+  async function mostrarCuenta(usuario) {
+    vistaFormulario.hidden = true;
+    vistaCuenta.hidden = false;
+    titulo.innerHTML = "Tu <em>espacio privado</em>";
+    document.getElementById("cuenta-correo").textContent = usuario.email;
+
+    // Crea el perfil la primera vez. Si ya existe, la base lo rechaza y se ignora.
+    const mayor = usuario.user_metadata && usuario.user_metadata.mayor_de_edad === true;
+    if (mayor) {
+      await cliente.from("perfiles").insert({ id: usuario.id, correo: usuario.email, mayor_de_edad: true });
+    }
+
+    const { data } = await cliente
+      .from("suscripciones")
+      .select("plan, estado, vence_en")
+      .order("creado_en", { ascending: false })
+      .limit(1);
+    const actual = data && data[0];
+    const vigente = actual && actual.estado === "activa" && new Date(actual.vence_en) > new Date();
+    document.getElementById("cuenta-plan").textContent = actual
+      ? actual.plan.charAt(0).toUpperCase() + actual.plan.slice(1)
+      : "Sin plan";
+    document.getElementById("cuenta-estado").textContent = !actual
+      ? "—"
+      : vigente
+        ? "Activa"
+        : actual.estado === "activa"
+          ? "Vencida"
+          : actual.estado.charAt(0).toUpperCase() + actual.estado.slice(1);
+    document.getElementById("cuenta-vence").textContent = actual ? fecha(actual.vence_en) : "—";
+  }
+
+  function mostrarFormulario() {
+    vistaCuenta.hidden = true;
+    vistaFormulario.hidden = false;
+    titulo.innerHTML = "Entra a <em>tu espacio privado</em>";
+  }
+
+  const salir = document.getElementById("cuenta-salir");
+  if (salir) salir.addEventListener("click", () => cliente && cliente.auth.signOut());
+
+  if (cliente) {
+    cliente.auth.onAuthStateChange((_evento, sesion) => {
+      // Fuera del callback para no bloquear al cliente de autenticación
+      setTimeout(() => (sesion ? mostrarCuenta(sesion.user) : mostrarFormulario()), 0);
+    });
+  }
+})();
